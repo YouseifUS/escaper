@@ -182,6 +182,91 @@
     root.innerHTML = `<div class="notice"><h2>No recordings yet</h2><p>Recordings show up here once they are added.</p></div>`;
   }
 
+  // ───────────── Roadmap helpers ─────────────
+  const ROADMAP = window.ROADMAP;
+  /** A roadmap topic is a string or { name, detail, course }. */
+  const topicOf = (t) => (typeof t === "string" ? { name: t } : t);
+  const topicsOf = (phase) => phase.groups.flatMap((g) => g.topics.map(topicOf));
+  const courseOf = (slug) => (slug && SITE ? SITE.courses.find((c) => c.slug === slug) : null);
+
+  /** One capsule per topic, one leg per phase, the phase number under each
+      leg. A topic with recordings is lime. With `links`, each leg jumps to
+      its phase on the roadmap page. */
+  function routeHTML(roadmap, { links }) {
+    let i = 0;
+    return roadmap.phases.map((ph, k) => {
+      const topics = topicsOf(ph);
+      const caps = topics.map((t) => `<i${courseOf(t.course) ? ' class="has"' : ""} style="--i:${i++}"></i>`).join("");
+      const inner = `<span class="caps">${caps}</span><small>${k + 1}</small>`;
+      const style = `style="flex-grow:${topics.length};--k:${k}"`;
+      return links
+        ? `<a class="leg" href="#phase-${k + 1}" ${style} title="${esc(`Phase ${k + 1}: ${ph.name}`)}" aria-label="${esc(`Phase ${k + 1}: ${ph.name}, ${topics.length} topics`)}">${inner}</a>`
+        : `<span class="leg" ${style}>${inner}</span>`;
+    }).join("");
+  }
+
+  // ───────────── Roadmap page ─────────────
+  function renderRoadmap() {
+    const root = $("#app");
+    if (!ROADMAP?.phases?.length) {
+      root.innerHTML = `<div class="notice"><h2>No roadmap yet</h2><p><a href="index.html">Back to all courses</a></p></div>`;
+      return;
+    }
+    const total = ROADMAP.phases.reduce((s, ph) => s + topicsOf(ph).length, 0);
+    document.title = `${ROADMAP.title} – Escaper`;
+    $("#r-title").textContent = ROADMAP.title;
+    $("#r-lede").innerHTML = `The order I study AI in: <b>${ROADMAP.phases.length} phases</b> and <b>${total} topics</b>, from the math underneath to shipping AI systems.`;
+    $("#route").innerHTML = routeHTML(ROADMAP, { links: true });
+
+    let step = 0;
+    const topicHTML = (t) => {
+      step++;
+      const c = courseOf(t.course);
+      const n = c ? c.records.length : 0;
+      const listen = c
+        ? `<a class="listen" href="course.html?c=${encodeURIComponent(c.slug)}"><span class="listen-dot">${ICON.play}</span>${n ? `${n} ${n === 1 ? "recording" : "recordings"}` : "Open course"}</a>`
+        : "";
+      return `
+        <li class="step${c ? " has" : ""}">
+          <span class="step-n">${step}</span>
+          <div class="step-body">
+            <p class="step-name">${esc(t.name)}${listen}</p>
+            ${t.detail ? `<p class="detail">${esc(t.detail)}</p>` : ""}
+          </div>
+        </li>`;
+    };
+    root.innerHTML = ROADMAP.phases.map((ph, k) => {
+      const groups = ph.groups.map((g) => {
+        const first = step + 1;
+        const items = g.topics.map((t) => topicHTML(topicOf(t))).join("");
+        return `${g.name ? `<h3 class="group-name">${esc(g.name)}</h3>` : ""}<ol class="steps" start="${first}">${items}</ol>`;
+      }).join("");
+      return `
+        <section class="phase" id="phase-${k + 1}" aria-labelledby="phase-${k + 1}-h">
+          <div class="phase-head">
+            <span class="phase-num" aria-hidden="true">${k + 1}</span>
+            <h2 id="phase-${k + 1}-h"><span class="sr-only">Phase ${k + 1}: </span>${esc(ph.name)}</h2>
+          </div>
+          <div class="phase-body">${groups}</div>
+        </section>`;
+    }).join("");
+  }
+
+  /** The roadmap as one linked panel on the home page. */
+  function renderRoadmapStrip() {
+    const root = $("#roadmap-strip");
+    if (!root) return;
+    if (!ROADMAP?.phases?.length) { root.hidden = true; $("#roadmap-title")?.setAttribute("hidden", ""); return; }
+    const total = ROADMAP.phases.reduce((s, ph) => s + topicsOf(ph).length, 0);
+    const first = ROADMAP.phases[0].name, last = ROADMAP.phases[ROADMAP.phases.length - 1].name;
+    root.innerHTML = `
+      <a class="book route-card" href="roadmap.html">
+        <h3>${esc(ROADMAP.title)}</h3>
+        <p class="sub">${ROADMAP.phases.length} phases and ${total} topics, from ${esc(first)} to ${esc(last)}.</p>
+        <div class="route route-sm" aria-hidden="true">${routeHTML(ROADMAP, { links: false })}</div>
+      </a>`;
+  }
+
   // ───────────── Home page ─────────────
   function renderHome() {
     const root = $("#app");
@@ -622,6 +707,7 @@
 
   // ───────────── Boot ─────────────
   const page = document.body.dataset.page;
-  if (page === "home") renderHome();
+  if (page === "home") { renderRoadmapStrip(); renderHome(); }
   if (page === "course") renderCourse();
+  if (page === "roadmap") renderRoadmap();
 })();

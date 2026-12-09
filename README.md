@@ -56,6 +56,13 @@ Set titles and lecture tags in the course folder's `course.json`, then run
 tagged with the lecture whose number starts the file name
 (`6- Column Space and Null Space.ogg` becomes lecture 6).
 
+## Roadmap
+
+`roadmap.html` shows the AI Roadmap 2027: phases and topics in study order.
+Edit `assets/roadmap.js` to change it, then reload. No build is needed.
+A topic can link to a course with `course: "<slug>"` (the slug from
+`data.js`), which adds a link to that course's recordings.
+
 ## Notes and "reviewed"
 
 Listeners can write their own notes and mark recordings as reviewed on the
@@ -75,7 +82,8 @@ Requires `ffmpeg` (`brew install ffmpeg`).
 
 | Path | What |
 | --- | --- |
-| `index.html`, `course.html` | The pages |
+| `index.html`, `course.html`, `roadmap.html` | The pages |
+| `assets/roadmap.js` | The roadmap's phases and topics (hand-edited) |
 | `assets/` | Styles, script and the E-Exit app icon (`icon.svg` plus PNG sizes) |
 | `assets/fonts/` | Unbounded, Manrope and Space Mono, self-hosted so the site works offline |
 | `build.py` | Build script |
