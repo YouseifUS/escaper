@@ -1,0 +1,78 @@
+{
+  "title": "Linear Algebra - MIT",
+  "subtitle": "18.06 · Prof. Gilbert Strang · MIT OpenCourseWare",
+  "link": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+  "color": "#4f46e5",
+  "order": 1,
+  "lectures": [
+    "1 · The geometry of linear equations",
+    "2 · Elimination with matrices",
+    "3 · Multiplication and inverse matrices",
+    "4 · Factorization into A = LU",
+    "5 · Transposes, permutations, spaces Rⁿ",
+    "6 · Column space and nullspace",
+    "7 · Solving Ax = 0: pivot variables, special solutions",
+    "8 · Solving Ax = b: row reduced form R",
+    "9 · Independence, basis, and dimension",
+    "10 · The four fundamental subspaces",
+    "11 · Matrix spaces; rank 1; small world graphs",
+    "12 · Graphs, networks, incidence matrices",
+    "13 · Quiz 1 review",
+    "14 · Orthogonal vectors and subspaces",
+    "15 · Projections onto subspaces",
+    "16 · Projection matrices and least squares",
+    "17 · Orthogonal matrices and Gram-Schmidt",
+    "18 · Properties of determinants",
+    "19 · Determinant formulas and cofactors",
+    "20 · Cramer's rule, inverse matrix, and volume",
+    "21 · Eigenvalues and eigenvectors",
+    "22 · Diagonalization and powers of A",
+    "23 · Differential equations and exp(At)",
+    "24 · Markov matrices; Fourier series",
+    "24b · Quiz 2 review",
+    "25 · Symmetric matrices and positive definiteness",
+    "26 · Complex matrices; fast Fourier transform",
+    "27 · Positive definite matrices and minima",
+    "28 · Similar matrices and Jordan form",
+    "29 · Singular value decomposition",
+    "30 · Linear transformations and their matrices",
+    "31 · Change of basis; image compression",
+    "32 · Quiz 3 review",
+    "33 · Left and right inverses; pseudoinverse",
+    "34 · Final course review"
+  ],
+  "records": {
+    "1- The Geomatry of Linear Equations.ogg": {
+      "title": "1- The Geomatry of Linear Equations",
+      "lecture": "1 · The geometry of linear equations",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-11-27T11:05:29",
+      "bytes": 352939
+    },
+    "2- Elimenation of Materix.ogg": {
+      "title": "2- Elimenation of Materix",
+      "lecture": "2 · Elimination with matrices",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-11-28T15:08:02",
+      "bytes": 858564
+    },
+    "3- Multiplication and Inverse.ogg": {
+      "title": "3- Multiplication and Inverse",
+      "lecture": "3 · Multiplication and inverse matrices",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-11-28T16:49:48",
+      "bytes": 589228
+    },
+    "4- LU Factorization.ogg": {
+      "title": "4- LU Factorization",
+      "lecture": "4 · Factorization into A = LU",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-09T17:03:08",
+      "bytes": 364800
+    }
+  }
+}
