@@ -19,6 +19,7 @@
     chevron: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>',
   };
 
   // ───────────── Helpers ─────────────
@@ -37,7 +38,11 @@
   const stem = (rec) => rec.id.replace(/\.[^.]+$/, "");
   const dateOf = (iso) => new Date(iso);
   const fmtDay = (d) => d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const fmtShort = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  /** Weekday on one line, date on the next, for the page margin. */
+  const fmtMargin = (d) => [
+    d.toLocaleDateString(undefined, { weekday: "long" }),
+    d.toLocaleDateString(undefined, { day: "numeric", month: "long", ...(d.getFullYear() !== new Date().getFullYear() && { year: "numeric" }) }),
+  ];
   const fmtTime = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
@@ -49,6 +54,7 @@
   const editKey = (slug, id) => `rec:${slug}:${id}`;
   const posKey = (slug, id) => `pos:${slug}:${id}`;
   const doneKey = (slug, id) => `done:${slug}:${id}`;
+  const lastKey = (slug) => `last:${slug}`;
 
   const EDIT_FIELDS = ["title", "lecture", "notes", "reviewed"];
   function merged(course, rec) {
@@ -75,6 +81,87 @@
   }
 
   function bars(peaks) { return peaks.map((p) => `<i style="height:${Math.round(p * 100)}%"></i>`).join(""); }
+  const reviewedText = (n, of) => (n ? `<b>${n}</b> of ${of} reviewed` : "none reviewed yet");
+  const byDate = (a, b) => (a.recordedAt < b.recordedAt ? -1 : a.recordedAt > b.recordedAt ? 1 : 0);
+
+  /** Where to pick up in a course. `mark` is true when it deserves a
+      bookmark: a recording started but not finished, or the one after the
+      last recording finished. Otherwise it is only a suggestion to start. */
+  function bookmarkOf(course) {
+    const recs = [...course.records].sort(byDate);
+    const unfinished = (r) => listened(course, r) < 0.98;
+    const lastId = store.get(lastKey(course.slug), null);
+    const i = recs.findIndex((r) => r.id === lastId);
+    if (i >= 0) {
+      if (unfinished(recs[i])) return { rec: recs[i], p: listened(course, recs[i]), mark: true };
+      const nxt = recs.slice(i + 1).find(unfinished);
+      return nxt ? { rec: nxt, p: listened(course, nxt), mark: true, next: true } : null;
+    }
+    const started = [...recs].reverse().find((r) => { const p = listened(course, r); return p > 0.02 && p < 0.98; });
+    if (started) return { rec: started, p: listened(course, started), mark: true };
+    const first = recs.find(unfinished);
+    return first ? { rec: first, p: 0, mark: false } : null;
+  }
+
+  /** One spine item per lecture (or per recording when the course has no lecture list). */
+  function spineItems(course, recs) {
+    if (!course.lectures.length) {
+      return [...recs].sort(byDate).map((r) => ({ label: String(r.n), name: r.title, recs: [r] }));
+    }
+    const items = course.lectures.map((l) => ({
+      label: l.split(" ")[0],
+      name: l.split("·").slice(1).join("·").trim() || l,
+      recs: [],
+    }));
+    for (const r of recs) {
+      const i = course.lectures.indexOf(r.lecture);
+      if (i >= 0) items[i].recs.push(r);
+    }
+    return items;
+  }
+  function spineHTML(course, recs, { links, markId }) {
+    const items = spineItems(course, recs);
+    const durOf = (it) => it.recs.reduce((s, r) => s + r.duration, 0);
+    const max = Math.max(1, ...items.map(durOf));
+    return items.map((it, k) => {
+      const showLabel = it.recs.length || k === 0 || k === items.length - 1;
+      const label = `<small>${showLabel ? esc(it.label) : ""}</small>`;
+      if (!it.recs.length) {
+        return `<span class="lec empty" title="${esc(`Lecture ${it.label}: ${it.name}. Not recorded yet.`)}"><span class="cap"><i></i></span>${label}</span>`;
+      }
+      const dur = durOf(it);
+      const h = 34 + 66 * (dur / max);
+      const marked = it.recs.some((r) => r.id === markId) ? " marked" : "";
+      const tip = `Lecture ${it.label}: ${it.name}. ${clock(dur)} recorded.`;
+      const first = [...it.recs].sort(byDate)[0];
+      return links
+        ? `<a class="lec${marked}" href="#rec-${first.n}" title="${esc(tip)}" aria-label="${esc(tip)}"><span class="cap"><i style="--h:${h.toFixed(1)}%"></i></span>${label}</a>`
+        : `<span class="lec${marked}"><span class="cap"><i style="--h:${h.toFixed(1)}%"></i></span>${label}</span>`;
+    }).join("");
+  }
+
+  /** All recordings end to end, squeezed into about `target` capsules.
+      Heights are stretched across the whole reel so quiet and loud
+      passages differ. */
+  function reelHTML(records, target) {
+    const recs = [...records].sort(byDate);
+    const total = recs.reduce((s, r) => s + r.duration, 0);
+    if (!total) return "";
+    const groups = recs.map((r) => {
+      const k = Math.max(2, Math.round((target * r.duration) / total));
+      const peaks = r.peaks?.length ? r.peaks : [0.5];
+      return Array.from({ length: k }, (_, j) => {
+        const a = Math.floor((j * peaks.length) / k), b = Math.max(a + 1, Math.floor(((j + 1) * peaks.length) / k));
+        const chunk = peaks.slice(a, b);
+        return chunk.reduce((s, v) => s + v, 0) / chunk.length;
+      });
+    });
+    const all = groups.flat();
+    const lo = Math.min(...all), span = Math.max(...all) - lo || 1;
+    let i = 0;
+    return groups.map((g) => g.map((v) => `<i style="height:${(26 + 74 * ((v - lo) / span)).toFixed(1)}%;--i:${i++}"></i>`).join(""))
+      .join('<span class="split"></span>');
+  }
 
   let toastTimer;
   function toast(msg) {
@@ -97,38 +184,45 @@
     const courses = SITE.courses;
     const allRecs = courses.flatMap((c) => c.records);
     const total = allRecs.reduce((s, r) => s + r.duration, 0);
-    $("#home-stats").innerHTML = `
-      <div class="stat"><b>${courses.length}</b><span>${courses.length === 1 ? "Course" : "Courses"}</span></div>
-      <div class="stat"><b>${allRecs.length}</b><span>Recordings</span></div>
-      <div class="stat"><b>${humanDuration(total)}</b><span>Total listening</span></div>
-      <div class="stat"><b>${allRecs.length ? fmtShort(dateOf(allRecs.map((r) => r.recordedAt).sort().at(-1))) : "–"}</b><span>Last recorded</span></div>`;
+    const reel = $("#reel");
+    const paintReel = () => { reel.innerHTML = reelHTML(allRecs, innerWidth < 600 ? 28 : 44); };
+    paintReel();
+    let narrow = innerWidth < 600;
+    addEventListener("resize", () => { if ((innerWidth < 600) !== narrow) { narrow = !narrow; paintReel(); } });
+    $("#reel-caption").textContent = allRecs.length
+      ? `The waveform above is every recording so far, end to end: ${allRecs.length} ${allRecs.length === 1 ? "recording" : "recordings"}, ${humanDuration(total)}.`
+      : "Your recordings will appear above as one waveform.";
 
-    const cards = courses.map((c, i) => {
+    const cards = courses.map((c) => {
       const recs = c.records.map((r) => merged(c, r));
       const dur = recs.reduce((s, r) => s + r.duration, 0);
       const reviewed = recs.filter((r) => r.reviewed).length;
-      const last = recs.length ? dateOf(recs.at(-1).recordedAt) : null;
-      const inProgress = c.records.map((r) => ({ r, p: listened(c, r) })).filter((x) => x.p > 0.02 && x.p < 0.98).at(-1);
-      const latest = c.records.at(-1);
+      const bm = bookmarkOf(c);
+      const tagged = new Set(recs.map((r) => r.lecture).filter((l) => c.lectures.includes(l))).size;
+      const facts = c.lectures.length
+        ? `<b>${tagged}</b> of ${c.lectures.length} lectures recorded, <b>${humanDuration(dur)}</b> in total, ${reviewedText(reviewed, recs.length)}.`
+        : `<b>${recs.length}</b> ${recs.length === 1 ? "recording" : "recordings"}, <b>${humanDuration(dur)}</b> in total, ${reviewedText(reviewed, recs.length)}.`;
+      let resume = "";
+      if (bm) {
+        const t = esc(merged(c, bm.rec).title);
+        resume = bm.mark && !bm.next && bm.p > 0.02 ? `Pick up at “${t}”, ${Math.round(bm.p * 100)}% in.`
+          : bm.mark ? `Up next: “${t}”.`
+          : `Start with “${t}”.`;
+      }
       return `
-        <a class="course-card" href="course.html?c=${encodeURIComponent(c.slug)}" style="--c:${esc(c.color)}">
-          <span class="num">COURSE ${pad(i + 1)}</span>
+        <a class="book" href="course.html?c=${encodeURIComponent(c.slug)}${bm?.mark ? `#rec-${bm.rec.n}` : ""}" style="--c:${esc(c.color)}">
+          ${bm?.mark ? `<span class="ribbon" aria-hidden="true"></span>` : ""}
           <h3>${esc(c.title)}</h3>
           <p class="sub">${esc(c.subtitle)}</p>
-          ${latest ? `<div class="mini-wave">${bars(latest.peaks.filter((_, k) => k % 2 === 0))}</div>` : ""}
-          <div class="facts">
-            <span><b>${recs.length}</b> sessions</span>
-            <span><b>${humanDuration(dur)}</b></span>
-            <span><b>${reviewed}/${recs.length}</b> reviewed</span>
-            ${last ? `<span>Last: <b>${fmtShort(last)}</b></span>` : ""}
-          </div>
-          ${inProgress ? `<div class="resume">Continue “${esc(merged(c, inProgress.r).title)}” · ${Math.round(inProgress.p * 100)}%</div>` : ""}
+          <div class="spine" aria-hidden="true">${spineHTML(c, recs, { links: false, markId: bm?.mark ? bm.rec.id : null })}</div>
+          <p class="facts">${facts}</p>
+          ${resume ? `<p class="resume">${resume}</p>` : ""}
         </a>`;
     });
     cards.push(`
-      <div class="course-card placeholder">
-        <h3>Next course</h3>
-        <p>Make a folder named after the course next to <code>index.html</code>, put your recordings in it, then run <code>python3 build.py</code>.</p>
+      <div class="book blank">
+        <h3>Add a course</h3>
+        <p>Make a folder named after the course next to <code>index.html</code>, put the recordings in it, and run <code>python3 build.py</code>.</p>
       </div>`);
     root.innerHTML = cards.join("");
   }
@@ -143,13 +237,10 @@
       root.innerHTML = `<div class="empty"><h2>Course not found</h2><p><a href="index.html">Back to all courses</a></p></div>`;
       return;
     }
-    const idx = SITE.courses.indexOf(course);
-    document.title = `${course.title} · Records`;
-    document.documentElement.style.setProperty("--accent", course.color);
-    $("#eyebrow").textContent = `Course ${pad(idx + 1)}`;
+    document.title = `${course.title} – Escaper`;
     $("#c-title").textContent = course.title;
     $("#c-sub").textContent = course.subtitle;
-    if (course.link) $("#c-links").innerHTML = `<a href="${esc(course.link)}" target="_blank" rel="noopener">Course page on MIT OpenCourseWare ↗</a>`;
+    if (course.link) $("#c-links").innerHTML = `<a href="${esc(course.link)}" target="_blank" rel="noopener">Course website</a>`;
 
     const state = {
       q: "",
@@ -162,19 +253,24 @@
       const recs = course.records.map((r) => merged(course, r));
       const dur = recs.reduce((s, r) => s + r.duration, 0);
       const reviewed = recs.filter((r) => r.reviewed).length;
-      const lectures = new Set(recs.map((r) => r.lecture).filter(Boolean));
+      const tagged = new Set(recs.map((r) => r.lecture).filter((l) => course.lectures.includes(l))).size;
       const listenedSec = course.records.reduce((s, r) => s + listened(course, r) * r.duration, 0);
-      const pct = recs.length ? Math.round((reviewed / recs.length) * 100) : 0;
-      $("#stats").innerHTML = `
-        <div class="stat"><b>${recs.length}</b><span>Sessions</span></div>
-        <div class="stat"><b>${humanDuration(dur)}</b><span>Recorded · ${humanDuration(listenedSec)} listened</span></div>
-        <div class="stat"><b>${reviewed}/${recs.length}</b><span>Reviewed · ${pct}%</span><div class="meter"><i style="width:${pct}%"></i></div></div>
-        <div class="stat"><b>${lectures.size}${course.lectures.length ? `<small style="font-size:15px;color:var(--ink-3)">/${course.lectures.length}</small>` : ""}</b><span>Lectures tagged</span></div>`;
+      const bm = bookmarkOf(course);
+      const markId = bm?.mark ? bm.rec.id : null;
+      $("#spine").innerHTML = spineHTML(course, recs, { links: true, markId });
+      $("#summary").innerHTML = (course.lectures.length
+        ? `<b>${tagged}</b> of ${course.lectures.length} lectures recorded. `
+        : `<b>${recs.length}</b> ${recs.length === 1 ? "recording" : "recordings"}. `)
+        + `<b>${humanDuration(dur)}</b> in total${listenedSec >= 30 ? `, <b>${humanDuration(listenedSec)}</b> listened` : ""}, ${reviewedText(reviewed, recs.length)}.`;
+      // Bookmark ribbon on the recording to pick up from
+      $$(".rec > .ribbon").forEach((el) => el.remove());
+      const markEl = markId && $(`.rec[data-id="${CSS.escape(markId)}"]`);
+      if (markEl) markEl.insertAdjacentHTML("afterbegin", `<span class="ribbon" title="Bookmark: pick up here"><span class="sr-only">Bookmark: pick up here</span></span>`);
       const dirty = course.records.filter((r) => isDirty(course, r)).length;
       const exp = $("#export");
       exp.classList.toggle("attn", dirty > 0);
       exp.innerHTML = dirty
-        ? `<span class="dot"></span>Export metadata · ${dirty} unsaved`
+        ? `<span class="dot"></span>Export metadata (${dirty} unsaved)`
         : `${ICON.download} Export metadata`;
       exp.title = dirty
         ? "Your edits are saved in this browser. Download course.json and put it in the course folder to keep them in your files."
@@ -191,55 +287,54 @@
       return list;
     }
 
-    function recCard(r) {
+    function recCard(r, firstOfDay) {
       const orig = course.records.find((x) => x.id === r.id);
       const p = listened(course, orig);
       const d = dateOf(r.recordedAt);
-      const C = 2 * Math.PI * 27;
-      const lectureOpts = ['<option value="">— Not tagged —</option>']
+      const lectureOpts = ['<option value="">Not tagged</option>']
         .concat(course.lectures.map((l) => `<option ${l === r.lecture ? "selected" : ""}>${esc(l)}</option>`));
       if (r.lecture && !course.lectures.includes(r.lecture)) lectureOpts.push(`<option selected>${esc(r.lecture)}</option>`);
+      const lecNum = r.lecture ? r.lecture.split(" ")[0] : "";
+      const lecName = r.lecture ? r.lecture.split("·").slice(1).join("·").trim() || r.lecture : "";
       return `
-      <article class="rec" data-id="${esc(r.id)}" style="--c:${esc(course.color)}">
-        <div class="rec-main">
-          <button class="play" aria-label="Play ${esc(r.title)}">
-            <svg class="ring" viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="27"/><circle class="fg" cx="29" cy="29" r="27" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}"/></svg>
-            ${ICON.play}
-          </button>
-          <div class="rec-head">
-            <input class="title-input" value="${esc(r.title)}" aria-label="Title" spellcheck="false">
-            <div class="rec-meta">
-              <span>${fmtTime(d)}</span><span class="sep">·</span><span>${clock(r.duration)}</span>
-              <span class="sep">·</span><span class="session-n">#${orig.n}</span>
-              ${r.lecture ? `<span class="chip" title="${esc(r.lecture)}">L${esc(r.lecture.split(" ")[0])} · ${esc(r.lecture.split("·").slice(1).join("·").trim() || r.lecture)}</span>` : ""}
-              ${r.reviewed ? `<span class="chip ok">✓ Reviewed</span>` : ""}
-              ${p >= 0.98 ? `<span class="chip muted">Listened</span>` : p > 0.02 ? `<span class="chip muted">${Math.round(p * 100)}% listened</span>` : ""}
+      <article class="rec${firstOfDay ? " first" : ""}" id="rec-${orig.n}" data-id="${esc(r.id)}" style="--c:${esc(course.color)}">
+        <div class="when"><span class="day">${fmtMargin(d).map((x) => `<span>${esc(x)}</span>`).join(" ")}</span><span class="time">${fmtTime(d)}</span></div>
+        <div class="body">
+          <div class="rec-main">
+            <button class="play" aria-label="Play ${esc(r.title)}">${ICON.play}</button>
+            <div class="rec-head">
+              <input class="title-input" value="${esc(r.title)}" aria-label="Title" spellcheck="false">
+              <div class="rec-meta">
+                <span class="dur" title="Length">${clock(r.duration)}</span>
+                <span class="m-time">${fmtTime(d)}</span>
+                ${r.lecture ? `<span class="chip" title="${esc(r.lecture)}"><b>L${esc(lecNum)}</b>${esc(lecName)}</span>` : ""}
+                ${r.reviewed ? `<span class="done">${ICON.check}Reviewed</span>` : ""}
+                ${p >= 0.98 ? `<span>Listened</span>` : p > 0.02 ? `<span>${Math.round(p * 100)}% listened</span>` : ""}
+              </div>
             </div>
+            <button class="icon-btn toggle" aria-expanded="false" aria-label="Lecture, notes and review">${ICON.chevron}</button>
           </div>
-          <div class="rec-side">
-            <button class="icon-btn toggle" aria-expanded="false" aria-label="Details">${ICON.chevron}</button>
+          <div class="wave" style="--p:${(p * 100).toFixed(2)}%" aria-hidden="true">
+            <div class="bars">${bars(orig.peaks)}</div>
+            <div class="bars-fill listened">${bars(orig.peaks)}</div>
           </div>
-        </div>
-        <div class="wave" style="--p:${(p * 100).toFixed(2)}%" aria-hidden="true">
-          <div class="bars">${bars(orig.peaks)}</div>
-          <div class="bars-fill listened">${bars(orig.peaks)}</div>
-        </div>
-        ${r.notes ? `<div class="notes-preview">${esc(r.notes)}</div>` : ""}
-        <div class="rec-details">
-          <div class="field">
-            <label for="lec-${orig.n}">Lecture</label>
-            <select id="lec-${orig.n}" class="lecture">${lectureOpts.join("")}</select>
-          </div>
-          <div class="field" style="justify-content:flex-end">
-            <label class="check"><input type="checkbox" class="reviewed" ${r.reviewed ? "checked" : ""}> Reviewed this session</label>
-          </div>
-          <div class="field full">
-            <label for="notes-${orig.n}">Notes</label>
-            <textarea id="notes-${orig.n}" class="notes" placeholder="Key ideas, questions, timestamps (e.g. 2:15 rank argument)…">${esc(r.notes)}</textarea>
-          </div>
-          <div class="details-foot">
-            <span style="color:var(--ink-3);font-size:13px">${esc(fmtDay(d))} · ${fmtTime(d)}</span>
-            <a href="${orig.original}" download>Download original</a>
+          ${r.notes ? `<div class="notes-preview">${esc(r.notes)}</div>` : ""}
+          <div class="rec-details">
+            <div class="field">
+              <label for="lec-${orig.n}">Lecture</label>
+              <select id="lec-${orig.n}" class="lecture">${lectureOpts.join("")}</select>
+            </div>
+            <div class="field" style="justify-content:flex-end">
+              <label class="check"><input type="checkbox" class="reviewed" ${r.reviewed ? "checked" : ""}> I reviewed this recording</label>
+            </div>
+            <div class="field full">
+              <label for="notes-${orig.n}">Notes</label>
+              <textarea id="notes-${orig.n}" class="notes" placeholder="Key ideas, questions, and times worth replaying, like 2:15 for the rank argument">${esc(r.notes)}</textarea>
+            </div>
+            <div class="details-foot">
+              <span>Recorded ${esc(fmtDay(d))} at ${fmtTime(d)}</span>
+              <a href="${orig.original}" download>Download original</a>
+            </div>
           </div>
         </div>
       </article>`;
@@ -249,16 +344,19 @@
       const list = visibleRecords();
       const host = $("#records");
       if (!list.length) {
-        host.innerHTML = `<div class="empty">${course.records.length ? "No recordings match." : "No recordings yet."}</div>`;
+        host.innerHTML = course.records.length
+          ? `<div class="empty"><h2>No recordings match</h2><p>Try other words, or show all recordings.</p></div>`
+          : `<div class="empty"><h2>No recordings yet</h2><p>Put audio files in “${esc(course.folder)}/” and run <kbd>python3 build.py</kbd>.</p></div>`;
         return;
       }
       let html = "", lastDay = "";
       for (const r of list) {
-        const d = dateOf(r.recordedAt);
-        if (dayKey(d) !== lastDay) { lastDay = dayKey(d); html += `<div class="day"><h3>${esc(fmtDay(d))}</h3></div>`; }
-        html += recCard(r);
+        const k = dayKey(dateOf(r.recordedAt));
+        html += recCard(r, k !== lastDay);
+        lastDay = k;
       }
       host.innerHTML = html;
+      renderStats();
       player.sync();
     }
 
@@ -269,7 +367,7 @@
       const active = document.activeElement;
       const focusSel = active && el.contains(active) ? "." + [...active.classList].join(".") : null;
       const tmp = document.createElement("div");
-      tmp.innerHTML = recCard(merged(course, course.records.find((r) => r.id === id)));
+      tmp.innerHTML = recCard(merged(course, course.records.find((r) => r.id === id)), el.classList.contains("first"));
       const fresh = tmp.firstElementChild;
       if (wasOpen) { fresh.classList.add("open"); $(".toggle", fresh).setAttribute("aria-expanded", "true"); }
       el.replaceWith(fresh);
@@ -285,7 +383,7 @@
       renderList();
     }));
     const sortBtn = $("#sort");
-    const paintSort = () => { sortBtn.textContent = state.sort === "newest" ? "↓ Newest first" : "↑ Oldest first"; };
+    const paintSort = () => { sortBtn.textContent = state.sort === "newest" ? "Newest first" : "Oldest first"; };
     paintSort();
     sortBtn.addEventListener("click", () => {
       state.sort = state.sort === "newest" ? "oldest" : "newest";
@@ -308,7 +406,7 @@
       a.download = "course.json";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toast(`Saved course.json — move it into “${course.folder}/”, then run python3 build.py`);
+      toast(`Downloaded course.json. Move it into “${course.folder}/”, then run python3 build.py.`);
     });
 
     // Record interactions (delegated)
@@ -382,8 +480,8 @@
     player.onProgress = () => renderStats();
     player.order = () => visibleRecords().map((m) => course.records.find((r) => r.id === m.id));
 
-    renderStats();
     renderList();
+    if (location.hash) $(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView();
   }
 
   // ───────────── Player ─────────────
@@ -424,6 +522,8 @@
       els.title.textContent = m.title;
       els.sub.textContent = `${course.title} · ${fmtDay(dateOf(rec.recordedAt))}`;
       els.dur.textContent = clock(rec.duration);
+      store.set(lastKey(course.slug), rec.id);
+      api.onProgress?.();
       if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({ title: m.title, artist: course.title, album: course.subtitle });
       }
@@ -468,9 +568,6 @@
         const wave = $(".wave", card);
         wave.style.setProperty("--p", `${f * 100}%`);
         $(".bars-fill", wave).classList.remove("listened");
-        const fg = $(".ring .fg", card);
-        const C = 2 * Math.PI * 27;
-        fg.setAttribute("stroke-dashoffset", String(C * (1 - f)));
       }
     }
     api.sync = () => {

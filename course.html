@@ -3,47 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Course · Records</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1b24'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='%23f6f4ee' font-family='Georgia'>E</text></svg>">
+  <title>Course – Escaper</title>
+  <meta name="theme-color" content="#4a32b8">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="course">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><span class="brand-mark">E</span>My Effort</a>
-      <a class="back" href="index.html">← All courses</a>
+      <a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="36" height="36">Escaper</a>
+      <a class="back" href="index.html">All courses</a>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow" id="eyebrow">Course</p>
+    <section class="hero hero-course">
       <h1 id="c-title"></h1>
-      <p class="lede" id="c-sub"></p>
-      <div class="links" id="c-links"></div>
+      <p class="lede"><span id="c-sub"></span> <span id="c-links"></span></p>
+      <div class="spine" id="spine"></div>
+      <p class="summary" id="summary"></p>
     </section>
 
-    <div class="stats" id="stats"></div>
-
-    <div class="toolbar">
-      <label class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="sr-only">Search recordings</span>
-        <input id="search" type="search" placeholder="Search titles, lectures, notes…  ( / )" autocomplete="off">
-      </label>
-      <div class="seg" id="filter" role="group" aria-label="Filter">
-        <button data-v="all" aria-pressed="true">All</button>
-        <button data-v="todo" aria-pressed="false">To review</button>
-        <button data-v="done" aria-pressed="false">Reviewed</button>
+    <div class="sheet">
+      <div class="toolbar">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Search recordings</span>
+          <input id="search" type="search" placeholder="Search titles, lectures and notes" autocomplete="off">
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+        </label>
+        <div class="seg" id="filter" role="group" aria-label="Show">
+          <button data-v="all" aria-pressed="true">All</button>
+          <button data-v="todo" aria-pressed="false">To review</button>
+          <button data-v="done" aria-pressed="false">Reviewed</button>
+        </div>
+        <button class="btn" id="sort"></button>
+        <button class="btn" id="export"></button>
       </div>
-      <button class="btn" id="sort"></button>
-      <button class="btn" id="export"></button>
+
+      <main id="app"><div id="records"></div></main>
     </div>
 
-    <main id="app"><div id="records"></div></main>
-
     <p class="kbd-hint">
-      <kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> 10 s · <kbd>N</kbd>/<kbd>P</kbd> next/previous · <kbd>[</kbd><kbd>]</kbd> speed · <kbd>/</kbd> search
+      <span><kbd>Space</kbd> play or pause</span>
+      <span><kbd>←</kbd><kbd>→</kbd> 10 seconds</span>
+      <span><kbd>N</kbd><kbd>P</kbd> next, previous</span>
+      <span><kbd>[</kbd><kbd>]</kbd> speed</span>
+      <span><kbd>/</kbd> search</span>
     </p>
-    <footer class="site">Edits save in this browser right away. Use <b>Export metadata</b> to save them into the course folder's <kbd>course.json</kbd>.</footer>
+    <footer class="site">Edits save in this browser right away. To keep them in your files, use <b>Export metadata</b> and put the downloaded <kbd>course.json</kbd> in the course folder.</footer>
   </div>
 
   <div class="player" id="player" aria-label="Player">

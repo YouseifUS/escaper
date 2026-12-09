@@ -3,29 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Effort · Course Records</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1b24'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='%23f6f4ee' font-family='Georgia'>E</text></svg>">
+  <title>Escaper</title>
+  <meta name="description" content="Voice recordings of the courses I study, tagged by lecture, with notes.">
+  <meta name="theme-color" content="#4a32b8">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="home">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><span class="brand-mark">E</span>My Effort</a>
-      <span class="topbar-note">Personal course records</span>
+      <a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="36" height="36">Escaper</a>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow">Learning log</p>
-      <h1>Every course,<br>in my own voice.</h1>
-      <p class="lede">Voice records from each course I study, organized by session, tagged by lecture, with notes to come back to.</p>
+    <section class="hero hero-home">
+      <div class="reel" id="reel" aria-hidden="true"></div>
+      <h1 class="wordmark">Escaper</h1>
+      <p class="lede">Voice recordings of the courses I study, tagged by lecture, with notes to come back to.</p>
+      <p class="reel-caption" id="reel-caption"></p>
     </section>
 
-    <div class="stats" id="home-stats"></div>
+    <h2 class="shelf-title">Courses</h2>
+    <main class="shelf" id="app"></main>
 
-    <div class="section-title"><h2>Courses</h2><span>Open a course to listen and take notes</span></div>
-    <main class="courses" id="app"></main>
-
-    <footer class="site">Add recordings to a course folder, then run <kbd>python3 build.py</kbd> and reload.</footer>
+    <footer class="site">To add recordings, put them in a course folder, run <kbd>python3 build.py</kbd>, then reload.</footer>
   </div>
   <script src="data.js"></script>
   <script src="assets/app.js"></script>
