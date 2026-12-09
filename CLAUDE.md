@@ -16,11 +16,7 @@ node --check assets/app.js  # quick syntax check after editing the script
 
 Publish: `git add -A && git commit && git push`. Pages refreshes in a minute or two.
 
-The macOS Keychain credential helper can fail (`fatal: failed to get: -128`). Push through the GitHub CLI login instead:
-
-```sh
-git -c credential.helper= -c credential.helper='!gh auth git-credential' push
-```
+This repo's `.git/config` resets `credential.helper` and uses `!gh auth git-credential`, so a plain `git push` goes through the GitHub CLI login and skips the macOS Keychain. The Keychain failed with `fatal: failed to get: -128`. If pushing fails, check `gh auth status`.
 
 ## Usual request: "upload lecture N"
 
