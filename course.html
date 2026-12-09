@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course – Escaper</title>
-  <meta name="theme-color" content="#4a32b8">
+  <meta name="theme-color" content="#0f0f0d">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -13,14 +14,15 @@
 <body data-page="course">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="36" height="36">Escaper</a>
+      <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="38" height="38">Escaper</a>
       <a class="back" href="index.html">All courses</a>
     </header>
 
     <section class="hero hero-course">
+      <p class="pill" id="c-sub"></p>
       <h1 id="c-title"></h1>
-      <p class="lede"><span id="c-sub"></span> <span id="c-links"></span></p>
-      <div class="spine" id="spine"></div>
+      <p class="lede" id="c-links"></p>
+      <div class="reel-panel"><div class="spine" id="spine"></div></div>
       <p class="summary" id="summary"></p>
     </section>
 
@@ -38,7 +40,6 @@
           <button data-v="done" aria-pressed="false">Reviewed</button>
         </div>
         <button class="btn" id="sort"></button>
-        <button class="btn" id="export"></button>
       </div>
 
       <main id="app"><div id="records"></div></main>
@@ -51,7 +52,6 @@
       <span><kbd>[</kbd><kbd>]</kbd> speed</span>
       <span><kbd>/</kbd> search</span>
     </p>
-    <footer class="site">Edits save in this browser right away. To keep them in your files, use <b>Export metadata</b> and put the downloaded <kbd>course.json</kbd> in the course folder.</footer>
   </div>
 
   <div class="player" id="player" aria-label="Player">
