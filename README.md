@@ -33,8 +33,8 @@ and lecture list.
 
 ## Online version (GitHub Pages)
 
-The site is published at https://yousef-mojahid.me/my-effort/ from the
-`main` branch of `YouseifUS/my-effort`. It is public: anyone with the link can
+The site is published at https://yousef-mojahid.me/escaper/ from the
+`main` branch of `YouseifUS/escaper`. It is public: anyone with the link can
 play the recordings and read notes saved in `course.json`.
 
 To update it after adding recordings or exporting metadata:
