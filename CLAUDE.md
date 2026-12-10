@@ -31,6 +31,7 @@ The owner drops a file like `Linear Algebra - MIT/6- Column Space and Null Space
 - `recordedAt` comes from WhatsApp-style file names, otherwise from the file mtime. Records are numbered `n` by recording time.
 - Each recording gets a mono 40k AAC copy at `media/<slug>/<YYYY-MM-DD_HH-MM-SS>.m4a`. Stale copies are deleted. Originals are never modified.
 - Writes `data.js` as `window.SITE = {...}` with durations and 160 waveform `peaks` per record. It is generated: never edit `data.js` by hand.
+- `stamp_pages()` rewrites the `data.js` and `assets/*.js|css` links in every `*.html` to `?v=<content hash>`. GitHub Pages caches files for 10 minutes, so a changed file needs a new URL to show up at once. After editing `app.js`, `style.css`, `fonts.css` or `roadmap.js`, run `python3 build.py` before committing so the links pick up the new hash.
 
 **Frontend**: `index.html` (home) and `course.html?c=<slug>` (course page) both load `data.js`, then `assets/app.js`. `app.js` is one IIFE that switches on `<body data-page>`. Shared helpers come first, then `renderHome`, `renderCourse` and `createPlayer`.
 - Per-browser state lives in localStorage: `pos:<slug>:<id>` (playback position), `done:` (finished), `last:<slug>` (last played), `rec:` (listener's own `notes` and `reviewed`, merged over course.json via `merged()` with `EDIT_FIELDS`), and `pref:sort` and `pref:speed`.

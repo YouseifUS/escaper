@@ -13,6 +13,7 @@ Requires ffmpeg and ffprobe on PATH.
 
 import array
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -303,6 +304,46 @@ def build_course(folder, index):
     }
 
 
+ASSET_REF_RE = re.compile(
+    r'((?:src|href)=")((?:data\.js|assets/[^"?]+\.(?:js|css)))(?:\?v=[0-9a-f]+)?(")'
+)
+
+
+def stamp_pages():
+    """Add ?v=<content hash> to local JS/CSS links in the HTML pages.
+
+    GitHub Pages caches every file for 10 minutes. A new hash gives a changed
+    file a new URL, so browsers fetch it at once. Unchanged files keep their URL
+    and stay cached.
+    """
+    hashes = {}
+
+    def version(rel):
+        if rel not in hashes:
+            path = os.path.join(ROOT, rel)
+            try:
+                with open(path, "rb") as fh:
+                    hashes[rel] = hashlib.sha1(fh.read()).hexdigest()[:10]
+            except OSError:
+                hashes[rel] = None
+        return hashes[rel]
+
+    def repl(m):
+        v = version(m.group(2))
+        return m.group(1) + m.group(2) + (f"?v={v}" if v else "") + m.group(3)
+
+    for name in sorted(os.listdir(ROOT)):
+        if not name.endswith(".html"):
+            continue
+        path = os.path.join(ROOT, name)
+        with open(path, encoding="utf-8") as fh:
+            html = fh.read()
+        new = ASSET_REF_RE.sub(repl, html)
+        if new != html:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(new)
+
+
 def main():
     for tool in ("ffmpeg", "ffprobe"):
         if not shutil.which(tool):
@@ -327,6 +368,7 @@ def main():
         fh.write("window.SITE = ")
         json.dump(site, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")
+    stamp_pages()
     total = sum(len(c["records"]) for c in courses)
     print(f"Done: {len(courses)} course(s), {total} record(s). Open index.html.")
 
