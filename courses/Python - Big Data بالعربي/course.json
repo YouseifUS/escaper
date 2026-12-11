@@ -2,13 +2,38 @@
   "title": "Python - Big Data بالعربي",
   "subtitle": "Big Data بالعربي · YouTube",
   "link": [
-    {"label": "Part 1", "url": "https://youtu.be/XKQaCF_Om8o"},
-    {"label": "Part 2", "url": "https://youtu.be/mlbe7Vxr7yA"}
+    {
+      "label": "Part 1",
+      "url": "https://youtu.be/XKQaCF_Om8o"
+    },
+    {
+      "label": "Part 2",
+      "url": "https://youtu.be/mlbe7Vxr7yA"
+    }
   ],
   "color": "#0d9488",
   "order": 2,
   "lectures": [
-    "1 · Python Fundamental Concepts"
+    "1 · Python Fundamental Concepts",
+    "2 · Lecture 2",
+    "3 · Lecture 3",
+    "4 · Lecture 4",
+    "5 · Lecture 5",
+    "6 · Lecture 6",
+    "7 · Lecture 7",
+    "8 · Lecture 8",
+    "9 · Lecture 9",
+    "10 · Lecture 10",
+    "11 · Lecture 11",
+    "12 · Lecture 12",
+    "13 · Lecture 13",
+    "14 · Lecture 14",
+    "15 · Lecture 15",
+    "16 · Lecture 16",
+    "17 · Lecture 17",
+    "18 · Lecture 18",
+    "19 · Lecture 19",
+    "20 · Lecture 20"
   ],
   "records": {
     "1- Python Fundamental Concepts.ogg": {
