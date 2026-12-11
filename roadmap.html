@@ -10,12 +10,18 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=cfda28c8f1">
-  <link rel="stylesheet" href="assets/style.css?v=46dbca1b27">
+  <link rel="stylesheet" href="assets/style.css?v=157a1d554f">
 </head>
 <body data-page="roadmap">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="38" height="38">Escaper</a>
+      <div class="topbar-left">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.svg" alt="" width="36" height="36">
+          <span>Escaper</span>
+        </a>
+        <span class="unit-tag">Study Route</span>
+      </div>
       <nav class="nav" aria-label="Sections">
         <a href="index.html">Courses</a>
         <a href="roadmap.html" aria-current="page">Roadmap</a>
@@ -25,13 +31,23 @@
     <section class="hero hero-road">
       <h1 id="r-title">AI Roadmap 2027</h1>
       <p class="lede" id="r-lede"></p>
-      <nav class="reel-panel" aria-label="Phases"><div class="route" id="route"></div></nav>
+
+      <div class="console route-console">
+        <div class="bay-bar">
+          <span class="bay-title">Phase Signal Map</span>
+          <span class="bay-legend"><i class="legend-dot"></i>Recordings available</span>
+        </div>
+        <nav class="route-screen" aria-label="Phases">
+          <div class="route" id="route"></div>
+        </nav>
+      </div>
     </section>
 
-    <main class="sheet road" id="app"></main>
+    <main class="road" id="app"></main>
   </div>
-  <script src="data.js?v=075b316073"></script>
+
+  <script src="data.js?v=42890b9a08"></script>
   <script src="assets/roadmap.js?v=82dddf222d"></script>
-  <script src="assets/app.js?v=3dcc6553f8"></script>
+  <script src="assets/app.js?v=b000f7361c"></script>
 </body>
 </html>

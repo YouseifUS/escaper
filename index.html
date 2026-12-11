@@ -10,12 +10,18 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=cfda28c8f1">
-  <link rel="stylesheet" href="assets/style.css?v=46dbca1b27">
+  <link rel="stylesheet" href="assets/style.css?v=157a1d554f">
 </head>
 <body data-page="home">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="38" height="38">Escaper</a>
+      <div class="topbar-left">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.svg" alt="" width="36" height="36">
+          <span>Escaper</span>
+        </a>
+        <span class="unit-tag">Field Archive</span>
+      </div>
       <nav class="nav" aria-label="Sections">
         <a href="index.html" aria-current="page">Courses</a>
         <a href="roadmap.html">Roadmap</a>
@@ -23,27 +29,67 @@
     </header>
 
     <section class="hero hero-home">
-      <h1 class="wordmark">Escaper</h1>
-      <p class="lede">Voice recordings of the courses I study, tagged by lecture, with notes to come back to.</p>
-      <div class="signal">
-        <div class="signal-head">
-          <p class="live" id="live"></p>
-          <p class="total" id="total"></p>
-          <p class="aside" id="aside"></p>
+      <div class="home-masthead">
+        <div class="masthead-copy">
+          <h1 class="wordmark">Escaper</h1>
+          <p class="lede">Voice recordings of the courses I study, tagged by lecture, with notes to come back to.</p>
         </div>
-        <div class="reel-panel"><div class="reel" id="reel" aria-hidden="true"></div></div>
+        <div class="hero-pickup" id="hero-pickup" hidden></div>
+      </div>
+
+      <div class="console signal" aria-label="Archive master reel">
+        <div class="console-head">
+          <div class="lcd-counter">
+            <span class="lcd-label">Total Recorded</span>
+            <p class="total" id="total">00:00:00</p>
+          </div>
+          <div class="telemetry" id="home-telemetry">
+            <div class="tele-cell">
+              <span class="tele-label">Courses</span>
+              <strong class="tele-val mono" id="stat-courses">0</strong>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">Recordings</span>
+              <strong class="tele-val mono" id="stat-recs">0</strong>
+            </div>
+            <div class="tele-cell tele-wide">
+              <span class="tele-label">Latest Tape</span>
+              <strong class="tele-val" id="aside">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="reel-bay">
+          <div class="bay-bar">
+            <p class="live" id="live"></p>
+            <p class="bay-readout" id="reel-readout" aria-live="polite"></p>
+          </div>
+          <div class="reel-screen">
+            <div class="zero-line" aria-hidden="true"></div>
+            <div class="reel" id="reel"></div>
+          </div>
+          <div class="ruler" id="reel-ruler" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
-    <h2 class="shelf-title">Courses</h2>
+    <div class="section-head">
+      <h2 class="shelf-title">Courses</h2>
+      <span class="section-line" aria-hidden="true"></span>
+      <span class="section-badge mono" id="courses-count"></span>
+    </div>
     <main class="shelf" id="app"></main>
 
-    <h2 class="shelf-title" id="roadmap-title">Roadmap</h2>
+    <div class="section-head" id="roadmap-head">
+      <h2 class="shelf-title" id="roadmap-title">Roadmap</h2>
+      <span class="section-line" aria-hidden="true"></span>
+      <a class="section-action" href="roadmap.html">Open route</a>
+    </div>
     <div id="roadmap-strip"></div>
-
   </div>
-  <script src="data.js?v=075b316073"></script>
+
+  <script src="data.js?v=42890b9a08"></script>
   <script src="assets/roadmap.js?v=82dddf222d"></script>
-  <script src="assets/app.js?v=3dcc6553f8"></script>
+  <script src="assets/app.js?v=b000f7361c"></script>
 </body>
 </html>
