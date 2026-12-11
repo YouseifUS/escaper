@@ -80,8 +80,8 @@ PRESETS = {
     },
     "Python - Big Data بالعربي": {
         "title": "Python - Big Data بالعربي",
-        "subtitle": "",
-        "link": "",
+        "subtitle": "Big Data بالعربي · YouTube",
+        "link": "https://youtu.be/XKQaCF_Om8o",
         "color": "#0d9488",
         "lectures": [
             "1 · Python Fundamental Concepts",
