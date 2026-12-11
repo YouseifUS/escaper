@@ -67,7 +67,11 @@
   const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
   /** Wrap numbers in Space Mono within short formatted dates/times. */
-  const monoDigits = (str) => esc(str).replace(/\d+/g, (m) => `<span class="mono">${m}</span>`);
+  // Split on numbers first, then escape the rest: wrapping after escaping
+  // would break apart the "&#39;" that stands for an apostrophe.
+  const monoDigits = (str) => String(str ?? "").split(/(\d+)/)
+    .map((part, i) => (i % 2 ? `<span class="mono">${part}</span>` : esc(part)))
+    .join("");
 
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch { return def; } },
