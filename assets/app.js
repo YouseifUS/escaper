@@ -462,9 +462,14 @@
     $("#c-title").textContent = course.title;
     $("#c-sub").textContent = course.subtitle;
     $("#c-sub").hidden = !course.subtitle;
-    if (course.link) {
-      $("#c-links").innerHTML = `<a class="ext-btn" href="${esc(course.link)}" target="_blank" rel="noopener">Course website ${ICON.arrowUpRight}</a>`;
-    }
+    // `link` is one URL, or a list of { label, url } for a course split
+    // across several pages (e.g. two YouTube videos).
+    const links = Array.isArray(course.link)
+      ? course.link.filter((l) => l && l.url)
+      : course.link ? [{ label: "Course website", url: course.link }] : [];
+    $("#c-links").innerHTML = links.map((l) =>
+      `<a class="ext-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Course website")} ${ICON.arrowUpRight}</a>`
+    ).join("");
 
     const state = {
       q: "",
