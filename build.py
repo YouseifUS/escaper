@@ -77,7 +77,16 @@ PRESETS = {
             "33 · Left and right inverses; pseudoinverse",
             "34 · Final course review",
         ],
-    }
+    },
+    "Python - Big Data بالعربي": {
+        "title": "Python - Big Data بالعربي",
+        "subtitle": "",
+        "link": "",
+        "color": "#0d9488",
+        "lectures": [
+            "1 · Python Fundamental Concepts",
+        ],
+    },
 }
 
 PALETTE = ["#4f46e5", "#0d9488", "#c2410c", "#be185d", "#2563eb", "#65a30d"]
