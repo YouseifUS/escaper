@@ -3,7 +3,7 @@
 
 Usage:  python3 build.py
 
-Every top-level folder that contains audio files is treated as a course.
+Every folder in courses/ that contains audio files is treated as a course.
 Each course folder gets a course.json (created on first run) that holds the
 course info and your per-record titles, lecture tags and notes. Existing
 values in course.json are never overwritten; new recordings are appended.
@@ -23,10 +23,10 @@ import sys
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+COURSES_DIR = os.path.join(ROOT, "courses")
 MEDIA_DIR = os.path.join(ROOT, "media")
 DATA_FILE = os.path.join(ROOT, "data.js")
 AUDIO_EXT = {".ogg", ".opus", ".m4a", ".mp3", ".wav", ".aac", ".flac", ".webm"}
-SKIP_DIRS = {"assets", "media", "node_modules"}
 PEAKS = 160  # waveform bars per recording
 
 WHATSAPP_RE = re.compile(
@@ -190,7 +190,7 @@ def load_json(path):
 
 
 def build_course(folder, index):
-    course_dir = os.path.join(ROOT, folder)
+    course_dir = os.path.join(COURSES_DIR, folder)
     files = sorted(
         f for f in os.listdir(course_dir)
         if os.path.splitext(f)[1].lower() in AUDIO_EXT and not f.startswith(".")
@@ -286,7 +286,7 @@ def build_course(folder, index):
             "bytes": entry["bytes"],
             "duration": duration_of(src),
             "src": url(os.path.relpath(web_path, ROOT)),
-            "original": url(os.path.join(folder, f)),
+            "original": url(os.path.relpath(src, ROOT)),
             "peaks": peaks_of(web_path),
         })
 
@@ -362,9 +362,8 @@ def main():
             sys.exit(f"error: {tool} not found. Install with: brew install ffmpeg")
 
     folders = sorted(
-        d for d in os.listdir(ROOT)
-        if os.path.isdir(os.path.join(ROOT, d))
-        and not d.startswith(".") and d not in SKIP_DIRS
+        d for d in os.listdir(COURSES_DIR)
+        if os.path.isdir(os.path.join(COURSES_DIR, d)) and not d.startswith(".")
     )
     print("Building site…")
     courses = []

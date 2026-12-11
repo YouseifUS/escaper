@@ -20,12 +20,12 @@ This repo's `.git/config` resets `credential.helper` and uses `!gh auth git-cred
 
 ## Usual request: "upload lecture N"
 
-The owner drops a file like `Linear Algebra - MIT/6- Column Space and Null Space.ogg` into a course folder. Run `python3 build.py`. Check the new `course.json` entry got the right lecture tag. Then commit the `.ogg`, `course.json`, `data.js` and the new `media/<slug>/*.m4a` together and push. Past commits use the message `Add recording N: <title>`.
+The owner drops a file like `courses/Linear Algebra - MIT/6- Column Space and Null Space.ogg` into a course folder. Run `python3 build.py`. Check the new `course.json` entry got the right lecture tag. Then commit the `.ogg`, `course.json`, `data.js` and the new `media/<slug>/*.m4a` together and push. Past commits use the message `Add recording N: <title>`.
 
 ## Architecture
 
-**Build (`build.py`)**: every top-level folder holding audio is a course (skips `assets`, `media`, dot-folders).
-- `<Course>/course.json` is the source of truth for course info and per-record `title`, `lecture`, `notes`, `reviewed`, `recordedAt`, `bytes`. It is created on the first run from `PRESETS`. After that the build only appends new records and fills missing fields. It never overwrites existing values, so hand edits there are safe.
+**Build (`build.py`)**: every folder in `courses/` holding audio is a course (skips dot-folders).
+- `courses/<Course>/course.json` is the source of truth for course info and per-record `title`, `lecture`, `notes`, `reviewed`, `recordedAt`, `bytes`. It is created on the first run from `PRESETS`. After that the build only appends new records and fills missing fields. It never overwrites existing values, so hand edits there are safe.
 - New records get the file stem as title. They are auto-tagged with the lecture whose leading number matches the file name (`lecture_from_name`).
 - A new file whose byte size matches a vanished entry counts as a rename, and its metadata moves over.
 - `recordedAt` comes from WhatsApp-style file names, otherwise from the file mtime. Records are numbered `n` by recording time.

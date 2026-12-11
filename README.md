@@ -9,7 +9,7 @@ Double-click `index.html` (or run `open index.html`).
 
 ## Add new recordings
 
-1. Put the audio files into the course folder, for example `Linear Algebra - MIT/`.
+1. Put the audio files into the course folder, for example `courses/Linear Algebra - MIT/`.
    Supported: `.ogg .opus .m4a .mp3 .wav .aac .flac .webm`.
 2. Run:
 
@@ -26,7 +26,7 @@ files the file's modified time is used.
 
 ## Add a new course
 
-Create a new folder next to `index.html` named after the course, put recordings
+Create a new folder in `courses/` named after the course, put recordings
 in it, and run `python3 build.py`. It appears on the home page automatically.
 Edit that folder's `course.json` to set the title, subtitle, link, order and
 lecture list.
@@ -71,7 +71,7 @@ Notes or "reviewed" set in `course.json` show for everyone.
 
 ## What the build does
 
-- Reads every course folder and its `course.json` (created on first run).
+- Reads every folder in `courses/` and its `course.json` (created on first run).
 - Makes a small `.m4a` copy of each recording in `media/` so it plays in every
   browser. Your original files are never changed, renamed or moved.
 - Computes the waveform and duration, and writes everything to `data.js`.

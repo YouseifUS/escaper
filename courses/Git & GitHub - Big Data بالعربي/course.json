@@ -1,0 +1,128 @@
+{
+  "title": "Git & GitHub - Big Data بالعربي",
+  "subtitle": "Big Data بالعربي · YouTube",
+  "link": "https://youtu.be/Q6G-J54vgKc",
+  "color": "#ea580c",
+  "order": 3,
+  "lectures": [
+    "1 · Why Version Control",
+    "2 · How Git Thinks - Snapshots Not Deltas",
+    "3 · The Three Areas - Working Directory Staging Repository",
+    "4 · Inside the git Folder - Git Objects and SHA-1 Hashing",
+    "5 · Setup and Your First Commit",
+    "6 · Inside a Commit - Parents Branches and HEAD",
+    "7 · Reading History - git log and git diff",
+    "8 · Undoing Changes - restore amend and rm",
+    "9 · Time Travel - checkout reset revert and Tags",
+    "10 · Branches and Merging",
+    "11 · Merge Conflicts and Rebase",
+    "12 · Remotes and SSH - clone fetch pull push",
+    "13 · VS Code GitHub Fork and Pull Request"
+  ],
+  "records": {
+    "1 - Why Version Control.ogg": {
+      "title": "1 - Why Version Control",
+      "lecture": "1 · Why Version Control",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T04:52:00",
+      "bytes": 398695
+    },
+    "2 - How Git Thinks - Snapshots Not Deltas.ogg": {
+      "title": "2 - How Git Thinks - Snapshots Not Deltas",
+      "lecture": "2 · How Git Thinks - Snapshots Not Deltas",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T04:55:23",
+      "bytes": 403988
+    },
+    "3 - The Three Areas - Working Directory Staging Repository.ogg": {
+      "title": "3 - The Three Areas - Working Directory Staging Repository",
+      "lecture": "3 · The Three Areas - Working Directory Staging Repository",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T04:58:12",
+      "bytes": 387726
+    },
+    "4 - Inside the git Folder - Git Objects and SHA-1 Hashing.ogg": {
+      "title": "4 - Inside the git Folder - Git Objects and SHA-1 Hashing",
+      "lecture": "4 · Inside the git Folder - Git Objects and SHA-1 Hashing",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:05:26",
+      "bytes": 460341
+    },
+    "5 - Setup and Your First Commit.ogg": {
+      "title": "5 - Setup and Your First Commit",
+      "lecture": "5 · Setup and Your First Commit",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:08:21",
+      "bytes": 411950
+    },
+    "6 - Inside a Commit - Parents Branches and HEAD.ogg": {
+      "title": "6 - Inside a Commit - Parents Branches and HEAD",
+      "lecture": "6 · Inside a Commit - Parents Branches and HEAD",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:11:29",
+      "bytes": 419896
+    },
+    "7 - Reading History - git log and git diff.ogg": {
+      "title": "7 - Reading History - git log and git diff",
+      "lecture": "7 · Reading History - git log and git diff",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:13:51",
+      "bytes": 330650
+    },
+    "8 - Undoing Changes - restore amend and rm.ogg": {
+      "title": "8 - Undoing Changes - restore amend and rm",
+      "lecture": "8 · Undoing Changes - restore amend and rm",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:16:41",
+      "bytes": 364504
+    },
+    "9 - Time Travel - checkout reset revert and Tags.ogg": {
+      "title": "9 - Time Travel - checkout reset revert and Tags",
+      "lecture": "9 · Time Travel - checkout reset revert and Tags",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:20:02",
+      "bytes": 440661
+    },
+    "10 - Branches and Merging.ogg": {
+      "title": "10 - Branches and Merging",
+      "lecture": "10 · Branches and Merging",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:24:12",
+      "bytes": 354512
+    },
+    "11 - Merge Conflicts and Rebase.ogg": {
+      "title": "11 - Merge Conflicts and Rebase",
+      "lecture": "11 · Merge Conflicts and Rebase",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:26:33",
+      "bytes": 338083
+    },
+    "12 - Remotes and SSH - clone fetch pull push.ogg": {
+      "title": "12 - Remotes and SSH - clone fetch pull push",
+      "lecture": "12 · Remotes and SSH - clone fetch pull push",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:29:30",
+      "bytes": 399739
+    },
+    "13 - VS Code GitHub Fork and Pull Request.ogg": {
+      "title": "13 - VS Code GitHub Fork and Pull Request",
+      "lecture": "13 · VS Code GitHub Fork and Pull Request",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T05:32:08",
+      "bytes": 364566
+    }
+  }
+}
