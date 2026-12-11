@@ -15,6 +15,7 @@ import array
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -136,12 +137,17 @@ def duration_of(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", *SAFE_INPUT, "-show_entries", "format=duration",
          "-of", "default=nw=1:nk=1", path],
-        capture_output=True, text=True,
+        stdout=subprocess.PIPE, text=True, check=True,
     )
     try:
-        return round(float(out.stdout.strip()), 2)
+        seconds = float(out.stdout.strip())
     except ValueError:
+        seconds = math.nan
+    # "nan" and "inf" parse as numbers but would break the page.
+    if not math.isfinite(seconds) or seconds < 0:
+        print(f"  warning: no duration found for {path}", file=sys.stderr)
         return 0.0
+    return round(seconds, 2)
 
 
 def peaks_of(path, n=PEAKS):
@@ -149,7 +155,7 @@ def peaks_of(path, n=PEAKS):
     out = subprocess.run(
         ["ffmpeg", "-v", "error", *SAFE_INPUT, "-i", path, "-ac", "1", "-ar", "8000",
          "-f", "s16le", "-"],
-        capture_output=True,
+        stdout=subprocess.PIPE, check=True,
     )
     samples = array.array("h")
     samples.frombytes(out.stdout[: len(out.stdout) // 2 * 2])
