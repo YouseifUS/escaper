@@ -223,10 +223,11 @@ def build_course(folder, index, taken_slugs):
         f for f in os.listdir(course_dir)
         if os.path.splitext(f)[1].lower() in AUDIO_EXT and not f.startswith(".")
     )
-    if not files:
+    meta_path = os.path.join(course_dir, "course.json")
+    # A folder with a course.json is shown even before its first recording.
+    if not files and not os.path.exists(meta_path):
         return None
 
-    meta_path = os.path.join(course_dir, "course.json")
     meta = load_json(meta_path)
     created = meta is None
     if created:
@@ -330,7 +331,7 @@ def build_course(folder, index, taken_slugs):
     # Remove web copies whose source recording is gone. Metadata in
     # course.json is kept, so notes survive if a file is moved out and back.
     media_course = os.path.join(MEDIA_DIR, slug)
-    for old in os.listdir(media_course):
+    for old in (os.listdir(media_course) if os.path.isdir(media_course) else []):
         if old not in used:
             os.remove(os.path.join(media_course, old))
 

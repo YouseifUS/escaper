@@ -21,7 +21,7 @@ window.ROADMAP = {
         },
         {
           name: "Programming",
-          topics: [{ name: "Python Fundamentals and OOP", course: "python-big-data" }, { name: "Git & GitHub", course: "git-github-big-data" }, "Linux basics"],
+          topics: [{ name: "Python Fundamentals and OOP", course: "python-big-data" }, { name: "Git & GitHub", course: "git-github-big-data" }, { name: "Linux basics", course: "linux-big-data" }],
         },
       ],
     },
