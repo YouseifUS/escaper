@@ -97,6 +97,14 @@
       "reviewed": false,
       "recordedAt": "2026-12-10T02:36:29",
       "bytes": 982963
+    },
+    "8- Solving Ax=b (Complete Solution).ogg": {
+      "title": "8- Solving Ax=b (Complete Solution)",
+      "lecture": "8 · Solving Ax = b: row reduced form R",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T11:31:37",
+      "bytes": 609185
     }
   },
   "slug": "linear-algebra-mit"
