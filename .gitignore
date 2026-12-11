@@ -1,3 +1,4 @@
 .DS_Store
 __pycache__/
 *.part.m4a
+security-audit/
