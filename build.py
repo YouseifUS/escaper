@@ -29,6 +29,7 @@ MEDIA_DIR = os.path.join(ROOT, "media")
 DATA_FILE = os.path.join(ROOT, "data.js")
 AUDIO_EXT = {".ogg", ".opus", ".m4a", ".mp3", ".wav", ".aac", ".flac", ".webm"}
 PEAKS = 160  # waveform bars per recording
+TOOL_TIMEOUT = 600  # seconds before a stuck ffmpeg or ffprobe is stopped
 # A slug names the course's folder in media/, and the build deletes files in
 # that folder, so a slug must not be able to point anywhere else.
 SLUG_RE = re.compile(r"[A-Za-z0-9_-]+")
@@ -137,7 +138,7 @@ def duration_of(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", *SAFE_INPUT, "-show_entries", "format=duration",
          "-of", "default=nw=1:nk=1", path],
-        stdout=subprocess.PIPE, text=True, check=True,
+        stdout=subprocess.PIPE, text=True, check=True, timeout=TOOL_TIMEOUT,
     )
     try:
         seconds = float(out.stdout.strip())
@@ -155,7 +156,7 @@ def peaks_of(path, n=PEAKS):
     out = subprocess.run(
         ["ffmpeg", "-v", "error", *SAFE_INPUT, "-i", path, "-ac", "1", "-ar", "8000",
          "-f", "s16le", "-"],
-        stdout=subprocess.PIPE, check=True,
+        stdout=subprocess.PIPE, check=True, timeout=TOOL_TIMEOUT,
     )
     samples = array.array("h")
     samples.frombytes(out.stdout[: len(out.stdout) // 2 * 2])
@@ -185,7 +186,7 @@ def to_web_audio(src, dest):
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", *SAFE_INPUT, "-i", src, "-vn", "-ac", "1",
          "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", tmp],
-        check=True,
+        check=True, timeout=TOOL_TIMEOUT,
     )
     os.replace(tmp, dest)
     return True
