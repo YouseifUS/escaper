@@ -28,6 +28,9 @@ MEDIA_DIR = os.path.join(ROOT, "media")
 DATA_FILE = os.path.join(ROOT, "data.js")
 AUDIO_EXT = {".ogg", ".opus", ".m4a", ".mp3", ".wav", ".aac", ".flac", ".webm"}
 PEAKS = 160  # waveform bars per recording
+# A slug names the course's folder in media/, and the build deletes files in
+# that folder, so a slug must not be able to point anywhere else.
+SLUG_RE = re.compile(r"[A-Za-z0-9_-]+")
 
 WHATSAPP_RE = re.compile(
     r"(\d{4})-(\d{2})-(\d{2}) at (\d{1,2})\.(\d{2})\.(\d{2})\s*([AP]M)?", re.I
@@ -229,7 +232,11 @@ def build_course(folder, index, taken_slugs):
     meta.setdefault("records", {})
     meta.setdefault("lectures", [])
 
-    slug = unique_slug(meta.get("slug") or slugify(folder), taken_slugs)
+    base_slug = meta.get("slug") or slugify(folder)
+    if not isinstance(base_slug, str) or not SLUG_RE.fullmatch(base_slug):
+        sys.exit(f'error: bad "slug" in {meta_path}: {base_slug!r}. '
+                 "Use only letters, numbers, - and _.")
+    slug = unique_slug(base_slug, taken_slugs)
     records_meta = meta["records"]
     added = renamed = 0
     changed = created
