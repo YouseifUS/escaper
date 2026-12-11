@@ -189,7 +189,21 @@ def load_json(path):
     return None
 
 
-def build_course(folder, index):
+def unique_slug(base, taken):
+    """`base`, or `base-2`, `base-3`… if another course already uses it.
+
+    Folder names that are only Arabic (or only symbols) all slugify to
+    "course". Without this they would share one media folder, and building
+    the second course would delete the first course's audio copies.
+    """
+    slug, n = base, 2
+    while slug in taken:
+        slug, n = f"{base}-{n}", n + 1
+    taken.add(slug)
+    return slug
+
+
+def build_course(folder, index, taken_slugs):
     course_dir = os.path.join(COURSES_DIR, folder)
     files = sorted(
         f for f in os.listdir(course_dir)
@@ -215,10 +229,15 @@ def build_course(folder, index):
     meta.setdefault("records", {})
     meta.setdefault("lectures", [])
 
-    slug = meta.get("slug") or slugify(folder)
+    slug = unique_slug(meta.get("slug") or slugify(folder), taken_slugs)
     records_meta = meta["records"]
     added = renamed = 0
     changed = created
+    # Keep the slug in course.json so it never changes when another course
+    # folder is added later: listeners' saved progress is keyed by it.
+    if meta.get("slug") != slug:
+        meta["slug"] = slug
+        changed = True
 
     # Find metadata for each file. A file without an entry whose size matches
     # the entry of a file that is gone was renamed: move its metadata over, so
@@ -366,9 +385,9 @@ def main():
         if os.path.isdir(os.path.join(COURSES_DIR, d)) and not d.startswith(".")
     )
     print("Building site…")
-    courses = []
+    courses, taken_slugs = [], set()
     for d in folders:
-        c = build_course(d, len(courses))
+        c = build_course(d, len(courses), taken_slugs)
         if c:
             courses.append(c)
     courses.sort(key=lambda c: (c["order"], c["title"]))

@@ -21,6 +21,12 @@
   // ───────────── Helpers ─────────────
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
+  /** The URL if it is a web link (http or https), else null. Stops a
+      `javascript:` or `data:` link in course.json from running script. */
+  const webUrl = (u) => {
+    try { const x = new URL(String(u)); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; }
+    catch { return null; }
+  };
   /** "Tap" on touch screens, "Click" with a mouse, for help text. */
   const TAP = matchMedia("(hover: none)").matches ? "Tap" : "Click";
 
@@ -440,11 +446,12 @@
     $("#c-sub").hidden = !course.subtitle;
     // `link` is one URL, or a list of { label, url } for a course split
     // across several pages (e.g. two YouTube videos).
-    const links = Array.isArray(course.link)
+    const links = (Array.isArray(course.link)
       ? course.link.filter((l) => l && l.url)
-      : course.link ? [{ label: "Course website", url: course.link }] : [];
+      : course.link ? [{ label: "Course website", url: course.link }] : []
+    ).map((l) => ({ ...l, url: webUrl(l.url) })).filter((l) => l.url);
     $("#c-links").innerHTML = links.map((l) =>
-      `<a class="ext-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Course website")} ${ICON.arrowUpRight}</a>`
+      `<a class="ext-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label || "Course website")} ${ICON.arrowUpRight}</a>`
     ).join("");
 
     const state = {
@@ -565,7 +572,7 @@
             </div>
           </div>
           <div class="rec-actions">
-            <a class="icon-btn dl-btn" href="${orig.original}" download title="Download" aria-label="Download recording ${orig.n}">${ICON.download}</a>
+            <a class="icon-btn dl-btn" href="${esc(orig.original)}" download title="Download" aria-label="Download recording ${orig.n}">${ICON.download}</a>
           </div>
         </div>
         <div class="wave-well">
@@ -634,7 +641,9 @@
     player.order = () => visibleRecords().map((m) => course.records.find((r) => r.id === m.id));
 
     renderList();
-    if (location.hash) $(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView();
+    // getElementById, not querySelector: a hash like "#" or "#1" is not a
+    // valid selector and would throw.
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 
   // ───────────── Player ─────────────
@@ -651,7 +660,10 @@
       close: $(".close", bar),
     };
     const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+    // A stored speed outside the list (old or edited storage) would make
+    // setting playbackRate throw, and no recording would play.
     let speed = store.get("pref:speed", 1);
+    if (!SPEEDS.includes(speed)) speed = 1;
     let current = null, pendingSeek = null, lastSave = 0, scrubbing = false;
 
     const api = { onProgress: null, order: () => course.records };
@@ -662,11 +674,20 @@
     }
     audio.addEventListener("error", () => {
       if (!current) return;
-      if (current && !audio.dataset.fallback) { setSrc(current, true); audio.play().catch(() => {}); }
+      if (!audio.dataset.fallback) {
+        // Keep the place if the copy fails mid-play.
+        if (pendingSeek == null && audio.currentTime > 0) pendingSeek = audio.currentTime;
+        setSrc(current, true);
+        audio.play().catch(() => {});
+      }
       else toast("This recording could not be played.");
     });
 
     function load(rec, startAt) {
+      // Save where the old recording stopped before switching; the timed
+      // save runs only every 2 seconds. Not after it ended: "ended" has
+      // already reset its position.
+      if (current && current.id !== rec.id && !audio.ended) savePos(true);
       current = rec;
       setSrc(rec, false);
       const saved = store.get(posKey(course.slug, rec.id), 0);
@@ -688,8 +709,16 @@
       audio.playbackRate = speed;
     });
 
+    /** Play or pause the loaded recording. play() rejects when the browser
+        blocks it or the source fails; the error handler covers the source. */
+    function togglePlay() {
+      if (!current) return;
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    }
+
     api.toggle = (rec) => {
-      if (current && current.id === rec.id) { audio.paused ? audio.play() : audio.pause(); return; }
+      if (current && current.id === rec.id) { togglePlay(); return; }
       load(rec);
       audio.play().catch(() => {});
     };
@@ -760,6 +789,7 @@
     audio.addEventListener("pause", () => { savePos(true); api.sync(); });
     audio.addEventListener("timeupdate", () => { paintProgress(audio.currentTime); savePos(false); });
     audio.addEventListener("ended", () => {
+      if (!current) return;
       store.set(doneKey(course.slug, current.id), true);
       store.set(posKey(course.slug, current.id), 0);
       api.onProgress?.();
@@ -779,7 +809,7 @@
     window.addEventListener("pagehide", () => savePos(true));
 
     // Controls
-    els.main.addEventListener("click", () => { if (current) audio.paused ? audio.play() : audio.pause(); });
+    els.main.addEventListener("click", togglePlay);
     els.prev.addEventListener("click", api.prev);
     els.next.addEventListener("click", api.next);
     els.back.addEventListener("click", () => skip(-10));
@@ -802,7 +832,7 @@
 
     if ("mediaSession" in navigator) {
       const ms = navigator.mediaSession;
-      ms.setActionHandler("play", () => audio.play());
+      ms.setActionHandler("play", () => { if (current) audio.play().catch(() => {}); });
       ms.setActionHandler("pause", () => audio.pause());
       ms.setActionHandler("previoustrack", api.prev);
       ms.setActionHandler("nexttrack", api.next);
@@ -817,7 +847,7 @@
       const k = e.key.toLowerCase();
       if (k === " " || k === "k") {
         e.preventDefault();
-        if (current) audio.paused ? audio.play() : audio.pause();
+        if (current) togglePlay();
         else { const first = api.order()[0]; if (first) api.toggle(first); }
       }
       else if (k === "arrowleft" || k === "j") { e.preventDefault(); skip(-10); }
