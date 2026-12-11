@@ -31,6 +31,10 @@ PEAKS = 160  # waveform bars per recording
 # A slug names the course's folder in media/, and the build deletes files in
 # that folder, so a slug must not be able to point anywhere else.
 SLUG_RE = re.compile(r"[A-Za-z0-9_-]+")
+# The only formats ffmpeg may read. It picks a format from a file's contents,
+# not its name, so without this a text file named .ogg could act as a script
+# that pulls in other files.
+SAFE_INPUT = ["-format_whitelist", "ogg,mov,mp3,wav,aac,flac,matroska,webm"]
 
 WHATSAPP_RE = re.compile(
     r"(\d{4})-(\d{2})-(\d{2}) at (\d{1,2})\.(\d{2})\.(\d{2})\s*([AP]M)?", re.I
@@ -130,7 +134,7 @@ def lecture_from_name(filename, lectures):
 
 def duration_of(path):
     out = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+        ["ffprobe", "-v", "error", *SAFE_INPUT, "-show_entries", "format=duration",
          "-of", "default=nw=1:nk=1", path],
         capture_output=True, text=True,
     )
@@ -143,7 +147,7 @@ def duration_of(path):
 def peaks_of(path, n=PEAKS):
     """Normalised waveform peaks (0..1) computed from 8 kHz mono PCM."""
     out = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "8000",
+        ["ffmpeg", "-v", "error", *SAFE_INPUT, "-i", path, "-ac", "1", "-ar", "8000",
          "-f", "s16le", "-"],
         capture_output=True,
     )
@@ -173,7 +177,7 @@ def to_web_audio(src, dest):
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     tmp = dest + ".part.m4a"
     subprocess.run(
-        ["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1",
+        ["ffmpeg", "-v", "error", "-y", *SAFE_INPUT, "-i", src, "-vn", "-ac", "1",
          "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", tmp],
         check=True,
     )
