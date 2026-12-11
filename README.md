@@ -35,7 +35,7 @@ lecture list.
 
 The site is published at https://yousef-mojahid.me/escaper/ from the
 `main` branch of `YouseifUS/escaper`. It is public: anyone with the link can
-play the recordings and read notes saved in `course.json`.
+play the recordings.
 
 To update it after adding recordings or editing `course.json`:
 
@@ -63,11 +63,11 @@ Edit `assets/roadmap.js` to change it, then reload. No build is needed.
 A topic can link to a course with `course: "<slug>"` (the slug from
 `data.js`), which adds a link to that course's recordings.
 
-## Notes and "reviewed"
+## Listening progress
 
-Listeners can write their own notes and mark recordings as reviewed on the
-course page. Both stay in that listener's browser and are never uploaded.
-Notes or "reviewed" set in `course.json` show for everyone.
+The site remembers where each listener stopped and which recordings they
+finished. This stays in that listener's browser and is never uploaded. There
+are no accounts, so the site has no notes or "reviewed" marks.
 
 ## What the build does
 

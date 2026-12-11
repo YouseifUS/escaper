@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Course – Escaper</title>
   <meta name="theme-color" content="#0f0f0d">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=cfda28c8f1">
-  <link rel="stylesheet" href="assets/style.css?v=de61966675">
+  <link rel="stylesheet" href="assets/style.css?v=6eef3f890d">
 </head>
 <body data-page="course">
   <div class="wrap">
@@ -64,14 +64,9 @@
         <label class="search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="sr-only">Search recordings</span>
-          <input id="search" type="search" placeholder="Search titles, lectures and notes" autocomplete="off">
+          <input id="search" type="search" placeholder="Search titles and lectures" autocomplete="off">
           <kbd class="search-key" aria-hidden="true">/</kbd>
         </label>
-        <div class="seg" id="filter" role="group" aria-label="Show">
-          <button type="button" data-v="all" aria-pressed="true">All</button>
-          <button type="button" data-v="todo" aria-pressed="false">To review</button>
-          <button type="button" data-v="done" aria-pressed="false">Reviewed</button>
-        </div>
         <button type="button" class="btn sort-btn" id="sort"></button>
       </div>
 
@@ -84,6 +79,7 @@
       <span><kbd>N</kbd><kbd>P</kbd> next / prev</span>
       <span><kbd>[</kbd><kbd>]</kbd> speed</span>
       <span><kbd>/</kbd> search</span>
+      <span><kbd>Esc</kbd> close player</span>
     </p>
   </div>
 
@@ -105,6 +101,7 @@
       </div>
       <div class="p-right">
         <button type="button" class="speed" title="Playback speed">1×</button>
+        <button type="button" class="t-btn close" aria-label="Close player" title="Close player"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="scrub">
         <span class="time cur">0:00</span>
@@ -116,7 +113,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=40549aa539"></script>
-  <script src="assets/app.js?v=7fa4f87c23"></script>
+  <script src="data.js?v=9d9f527de3"></script>
+  <script src="assets/app.js?v=fc5465732d"></script>
 </body>
 </html>
