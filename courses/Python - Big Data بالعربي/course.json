@@ -15,34 +15,177 @@
   "order": 2,
   "lectures": [
     "1 · Python Fundamental Concepts",
-    "2 · Lecture 2",
-    "3 · Lecture 3",
-    "4 · Lecture 4",
-    "5 · Lecture 5",
-    "6 · Lecture 6",
-    "7 · Lecture 7",
-    "8 · Lecture 8",
-    "9 · Lecture 9",
-    "10 · Lecture 10",
-    "11 · Lecture 11",
-    "12 · Lecture 12",
-    "13 · Lecture 13",
-    "14 · Lecture 14",
-    "15 · Lecture 15",
-    "16 · Lecture 16",
-    "17 · Lecture 17",
-    "18 · Lecture 18",
-    "19 · Lecture 19",
-    "20 · Lecture 20"
+    "2 · Variables and Arithmetic Operations",
+    "3 · Strings and User Input",
+    "4 · Object Types Type Conversion and Comments",
+    "5 · Booleans and Logical Operators",
+    "6 · Sequences and Lists Part 1",
+    "7 · Lists Part 2 and range",
+    "8 · Tuples Strings as Sequences and Sets",
+    "9 · Dictionaries",
+    "10 · String Methods and Formatting",
+    "11 · if Statements and while Loops",
+    "12 · for Loops",
+    "13 · Functions Part 1",
+    "14 · Lambda and Recursion",
+    "15 · Classes and Objects Part 1",
+    "16 · Classes and Objects Part 2",
+    "17 · Modules Packages and Standard Library",
+    "18 · File Handling",
+    "19 · Exception Handling and Unit Testing"
   ],
   "records": {
-    "1- Python Fundamental Concepts.ogg": {
-      "title": "1- Python Fundamental Concepts",
+    "1 - Python Fundamental Concepts.ogg": {
+      "title": "1 - Python Fundamental Concepts",
       "lecture": "1 · Python Fundamental Concepts",
       "notes": "",
       "reviewed": false,
       "recordedAt": "2026-12-11T02:57:20",
       "bytes": 1571967
+    },
+    "2 - Variables and Arithmetic Operations.ogg": {
+      "title": "2 - Variables and Arithmetic Operations",
+      "lecture": "2 · Variables and Arithmetic Operations",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:03:00",
+      "bytes": 232956
+    },
+    "3 - Strings and User Input.ogg": {
+      "title": "3 - Strings and User Input",
+      "lecture": "3 · Strings and User Input",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:04:22",
+      "bytes": 199010
+    },
+    "4 - Object Types Type Conversion and Comments.ogg": {
+      "title": "4 - Object Types Type Conversion and Comments",
+      "lecture": "4 · Object Types Type Conversion and Comments",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:10:26",
+      "bytes": 227469
+    },
+    "5 - Booleans and Logical Operators.ogg": {
+      "title": "5 - Booleans and Logical Operators",
+      "lecture": "5 · Booleans and Logical Operators",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:12:29",
+      "bytes": 245642
+    },
+    "6 - Sequences and Lists Part 1.ogg": {
+      "title": "6 - Sequences and Lists Part 1",
+      "lecture": "6 · Sequences and Lists Part 1",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:14:18",
+      "bytes": 224715
+    },
+    "7 - Lists Part 2 and range.ogg": {
+      "title": "7 - Lists Part 2 and range",
+      "lecture": "7 · Lists Part 2 and range",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:16:00",
+      "bytes": 228581
+    },
+    "8 - Tuples Strings as Sequences and Sets.ogg": {
+      "title": "8 - Tuples Strings as Sequences and Sets",
+      "lecture": "8 · Tuples Strings as Sequences and Sets",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:26:31",
+      "bytes": 262088
+    },
+    "9 - Dictionaries.ogg": {
+      "title": "9 - Dictionaries",
+      "lecture": "9 · Dictionaries",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:28:07",
+      "bytes": 199434
+    },
+    "10 - String Methods and Formatting.ogg": {
+      "title": "10 - String Methods and Formatting",
+      "lecture": "10 · String Methods and Formatting",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:31:59",
+      "bytes": 286214
+    },
+    "11 - if Statements and while Loops.ogg": {
+      "title": "11 - if Statements and while Loops",
+      "lecture": "11 · if Statements and while Loops",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:33:25",
+      "bytes": 195515
+    },
+    "12 - for Loops.ogg": {
+      "title": "12 - for Loops",
+      "lecture": "12 · for Loops",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:34:46",
+      "bytes": 195828
+    },
+    "13 - Functions Part 1.ogg": {
+      "title": "13 - Functions Part 1",
+      "lecture": "13 · Functions Part 1",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:37:00",
+      "bytes": 196792
+    },
+    "14 - Lambda and Recursion.ogg": {
+      "title": "14 - Lambda and Recursion",
+      "lecture": "14 · Lambda and Recursion",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:38:22",
+      "bytes": 149505
+    },
+    "15 - Classes and Objects Part 1.ogg": {
+      "title": "15 - Classes and Objects Part 1",
+      "lecture": "15 · Classes and Objects Part 1",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:40:30",
+      "bytes": 202961
+    },
+    "16 - Classes and Objects Part 2.ogg": {
+      "title": "16 - Classes and Objects Part 2",
+      "lecture": "16 · Classes and Objects Part 2",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:42:39",
+      "bytes": 216345
+    },
+    "17 - Modules Packages and Standard Library.ogg": {
+      "title": "17 - Modules Packages and Standard Library",
+      "lecture": "17 · Modules Packages and Standard Library",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:44:34",
+      "bytes": 280222
+    },
+    "18 - File Handling.ogg": {
+      "title": "18 - File Handling",
+      "lecture": "18 · File Handling",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:46:15",
+      "bytes": 232905
+    },
+    "19 - Exception Handling and Unit Testing.ogg": {
+      "title": "19 - Exception Handling and Unit Testing",
+      "lecture": "19 · Exception Handling and Unit Testing",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-11T08:47:44",
+      "bytes": 205458
     }
   }
 }
