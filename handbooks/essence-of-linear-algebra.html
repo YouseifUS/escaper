@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Essence of Linear Algebra – Escaper</title>
+  <meta name="description" content="A picture-first handbook for the 3Blue1Brown series Essence of linear algebra: 16 chapters with figures you can move, typeset matrices and questions to check yourself.">
+  <meta name="theme-color" content="#0f0f0d">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=cfda28c8f1">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=02b95b7354">
+  <link rel="stylesheet" href="../assets/style.css?v=ebd06fc481">
+  <link rel="stylesheet" href="../assets/handbook.css?v=a3460f164f">
+</head>
+<body data-page="handbook" data-handbook="essence-of-linear-algebra">
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">
+          <img src="../assets/icon.svg" alt="" width="36" height="36">
+          <span>Escaper</span>
+        </a>
+        <span class="unit-tag">Reading Deck</span>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="../index.html">Courses</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../handbooks.html" aria-current="page">Handbooks</a>
+      </nav>
+    </header>
+
+    <section class="hero hero-book">
+      <div class="course-top">
+        <div class="course-badges">
+          <a class="back-chip" href="../handbooks.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            All handbooks
+          </a>
+          <p class="pill">3Blue1Brown · Grant Sanderson</p>
+        </div>
+        <div class="course-ext">
+          <a class="ext-btn" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener noreferrer">
+            YouTube playlist
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="home-masthead">
+        <div class="masthead-copy">
+          <h1>Essence of Linear Algebra</h1>
+          <p class="lede">Linear algebra as pictures first and numbers second. Every chapter gives the one idea to keep, figures you can move, the matrices written out, and questions to test yourself.</p>
+        </div>
+        <div class="hero-pickup" id="hb-pickup" hidden></div>
+      </div>
+
+      <div class="console course-console">
+        <div class="course-console-head">
+          <div class="summary-grid">
+            <div class="sum-cell"><span class="sum-k">Chapters</span><strong class="sum-v mono" id="hb-count">16</strong></div>
+            <div class="sum-cell"><span class="sum-k">Figures</span><strong class="sum-v mono" id="hb-figs">0</strong></div>
+            <div class="sum-cell"><span class="sum-k">Read</span><strong class="sum-v" id="hb-read"><span class="mono">0</span> <span class="of">of</span> <span class="mono">16</span></strong></div>
+          </div>
+        </div>
+        <div class="spine-bay">
+          <div class="bay-bar">
+            <span class="bay-title">Chapter Matrix</span>
+            <span class="map-legend"><span><i></i>Read</span><span><i class="flare"></i>Pick up here</span></span>
+          </div>
+          <div class="spine-screen">
+            <div class="zero-line" aria-hidden="true"></div>
+            <nav class="spine" id="hb-spine" aria-label="Chapter matrix"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hb-layout">
+      <aside class="hb-side" aria-label="Contents">
+        <button type="button" class="hb-toc-toggle" id="hb-toc-toggle" aria-expanded="false" aria-controls="hb-toc-panel">
+          <span class="hb-toc-toggle-k">Chapter</span>
+          <span class="hb-now" id="hb-now">Contents</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="hb-toc-panel" id="hb-toc-panel">
+          <p class="bay-title hb-toc-title">Contents</p>
+          <ol class="hb-toc" id="hb-toc"></ol>
+        </div>
+      </aside>
+
+      <main class="hb-body" id="app">
+        <section class="hb-intro" id="start">
+          <div class="hb-idea">
+            <p class="hb-tag">How to use this handbook</p>
+            <p>Read the idea, then <b>move the figure</b> before you read the formula. A <b>Play</b> key runs a transformation; a dot marked <b>Drag</b> can be pulled around. Each chapter ends with questions: answer them in your head first, then open the answer.</p>
+          </div>
+          <p>These are study notes on the 3Blue1Brown series, one chapter per video. The series makes one promise: every operation you compute with numbers has a picture, and the picture is what you remember. The notes keep the same colors from start to finish, so you can match a number in a matrix to its arrow in the drawing:</p>
+          <ul>
+            <li><span class="ink-i">Lime</span> is <span class="m">\ihat</span>, the first basis vector, and the <b>first column</b> of a matrix.</li>
+            <li><span class="ink-j">Orange</span> is <span class="m">\jhat</span>, the second basis vector, and the <b>second column</b>.</li>
+            <li><span class="ink-v">Pink</span> and <span class="ink-w">blue</span> are the vectors <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span> being worked on. A blue grid is space after a transformation; the grey grid behind it is where space started.</li>
+          </ul>
+        </section>
+
+        <!-- ═════════ 1 · Vectors ═════════ -->
+        <section class="hb-ch" id="ch-1">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>A vector is an <b>arrow from the origin</b> and, at the same time, a <b>list of numbers</b>. Linear algebra is useful because you can switch between the two views whenever you like. Everything it does is built from two moves: <b>adding</b> vectors and <b>scaling</b> them.</p>
+          </div>
+
+          <h3>Three people, three answers</h3>
+          <div class="hb-table-wrap">
+            <table class="hb-table">
+              <thead><tr><th>Who</th><th>A vector is…</th><th>What matters</th></tr></thead>
+              <tbody>
+                <tr><td>Physics student</td><td>An arrow in space.</td><td>Its length and its direction. Slide it anywhere and it is still the same vector.</td></tr>
+                <tr><td>Computer science student</td><td>An ordered list of numbers.</td><td>The order. A house stored as (area, price) is a 2D vector because the list has two entries.</td></tr>
+                <tr><td>Mathematician</td><td>Anything you can add and multiply by a number.</td><td>Only the two operations. Chapter 16 comes back to this.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For this handbook, hold one picture: <b>an arrow in a coordinate system with its tail fixed at the origin.</b> This is stricter than the physics view, where arrows float freely. Once an idea makes sense for arrows, translate it into numbers.</p>
+
+          <h3>Coordinates are walking instructions</h3>
+          <p>The coordinates of a vector tell you how to get from its tail (the origin) to its tip. The first number says how far to walk along the <span class="m">x</span>-axis; the second says how far to walk parallel to the <span class="m">y</span>-axis after that. Negative numbers mean left or down. To tell vectors apart from points, write the numbers in a column inside square brackets.</p>
+          <figure class="fig" data-fig="c1-coords">
+            <figcaption>Drag the tip. Every pair of numbers gives exactly one arrow, and every arrow gives exactly one pair of numbers.</figcaption>
+          </figure>
+          <p>In three dimensions there is a third axis, <span class="m">z</span>, at right angles to the other two, and a vector is a triplet of numbers:</p>
+          <div class="m">\vv = \mat{x \\ y \\ z}</div>
+
+          <h3>Adding: tip to tail</h3>
+          <p>To add <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>, slide <span class="m">\cw{\ww}</span> so its tail sits on the tip of <span class="m">\cv{\vv}</span>. The sum is the arrow from the origin to where you end up. (This is about the only time a vector is allowed to leave the origin.)</p>
+          <p><b>Why this rule?</b> Think of each vector as a movement. Walking along <span class="m">\cv{\vv}</span> and then along <span class="m">\cw{\ww}</span> has the same total effect as walking along <span class="m">\vv + \ww</span>. It is the number line idea, where 2 steps and then 5 steps make 7 steps, in more than one direction.</p>
+          <figure class="fig" data-fig="c1-add">
+            <figcaption>Drag either tip. The faint blue arrow is <span class="m">\cw{\ww}</span> at home; the solid one is its copy moved to the tip of <span class="m">\cv{\vv}</span>. In numbers you just add matching coordinates.</figcaption>
+          </figure>
+          <div class="hb-key">
+            <p class="hb-tag">Vector addition</p>
+            <div class="m">\mat{x_1 \\ y_1} + \mat{x_2 \\ y_2} = \mat{x_1 + x_2 \\ y_1 + y_2}</div>
+          </div>
+
+          <h3>Scaling: stretch, squish, flip</h3>
+          <p>Multiplying a vector by 2 makes it twice as long. Multiplying by <span class="m">\tfrac13</span> squishes it to a third of its length. A negative number flips it first and then stretches or squishes it. Because this is the main job numbers have in linear algebra, a number is called a <span class="term">scalar</span>.</p>
+          <figure class="fig" data-fig="c1-scale">
+            <figcaption>Slide <span class="m">c</span> through 1, 0 and into the negatives. The tip never leaves the dotted line through the origin.</figcaption>
+          </figure>
+          <div class="hb-key">
+            <p class="hb-tag">Scalar multiplication</p>
+            <div class="m">c \cdot \mat{x \\ y} = \mat{c\,x \\ c\,y}</div>
+          </div>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Picture a vector as an arrow rooted at the origin; write it as a column of numbers.</li>
+              <li>Add tip to tail, which in numbers is adding coordinate by coordinate.</li>
+              <li>A scalar stretches, squishes or flips a vector; in numbers it multiplies every coordinate.</li>
+              <li>The value of linear algebra is the translation between the picture and the numbers.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>What is <span class="m">\mat{2 \\ -1} + \mat{-3 \\ 4}</span>, and what does the answer mean as a walk?</span></summary>
+              <div class="hb-q-a"><p><span class="m">\mat{-1 \\ 3}</span>. Walking 2 right and 1 down, then 3 left and 4 up, leaves you 1 to the left and 3 up from where you started.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What does <span class="m">-\tfrac12\,\vv</span> look like next to <span class="m">\vv</span>?</span></summary>
+              <div class="hb-q-a"><p>It points the opposite way along the same line through the origin and is half as long.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why is “a vector is an arrow” not the whole story?</span></summary>
+              <div class="hb-q-a"><p>Because lists of numbers (and later, functions) behave the same way under adding and scaling. The arrow is the best picture to think with, but what makes something a vector is those two operations.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 2 · Linear combinations, span, and basis vectors ═════════ -->
+        <section class="hb-ch" id="ch-2">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>Coordinates are <b>scalars</b>: each one scales a basis vector. Scaling some vectors and adding the results is a <b>linear combination</b>. Everything you can reach that way is the <b>span</b>. A <b>basis</b> is a set of vectors that reaches the whole space with nothing wasted.</p>
+          </div>
+
+          <h3>Coordinates are scalars</h3>
+          <p>The <span class="m">xy</span> system has two special vectors: <span class="m">\ihat</span> (“i-hat”) points right with length 1, and <span class="m">\jhat</span> (“j-hat”) points up with length 1. Read the vector <span class="m">\mat{3 \\ -2}</span> like this: the 3 stretches <span class="m">\ihat</span> to three times its length, the −2 flips <span class="m">\jhat</span> and doubles it, and the vector is the <b>sum of those two scaled vectors</b>.</p>
+          <figure class="fig" data-fig="c2-basis">
+            <figcaption>Drag the tip. The coordinates are exactly the amounts of <span class="m">\ihat</span> and <span class="m">\jhat</span> needed to build the vector.</figcaption>
+          </figure>
+          <p>Together <span class="m">\ihat</span> and <span class="m">\jhat</span> are the <span class="term">basis</span> of the coordinate system: they are the things the coordinates scale. You could pick two other vectors as a basis and get a different, equally valid coordinate system (chapter 13). So remember: <b>whenever a vector is written as numbers, a choice of basis is hiding behind them.</b></p>
+
+          <h3>Linear combinations</h3>
+          <p>Scaling two vectors and adding the results is called a <span class="term">linear combination</span> of them:</p>
+          <div class="m">a\,\cv{\vv} + b\,\cw{\ww}</div>
+          <figure class="fig" data-fig="c2-combo">
+            <figcaption>Hold <span class="m">a</span> still and slide <span class="m">b</span>: the white tip draws a <b>straight line</b>, which is one way to remember the word “linear”. Slide both and the tip can reach any crossing of the purple grid, and every point in between.</figcaption>
+          </figure>
+
+          <h3>Span</h3>
+          <div class="hb-def">
+            <p class="hb-tag">Definition</p>
+            <p>The <span class="term">span</span> of <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span> is the set of all their linear combinations: every vector you can reach using only the two basic operations, scaling and adding.</p>
+          </div>
+          <p>For two vectors in 2D there are three cases:</p>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c2-span-plane"><p class="fig-sub"><b>Different directions:</b> the span is the whole plane.</p></div>
+              <div class="fig-cell" data-fig="c2-span-line"><p class="fig-sub"><b>Lined up:</b> the span is only a line through the origin.</p></div>
+            </div>
+            <figcaption>The third case is rare: if both vectors are zero, the span is just the origin.</figcaption>
+          </figure>
+          <div class="hb-def">
+            <p class="hb-tag">Arrows or points?</p>
+            <p>Thinking about one vector: picture an <b>arrow</b>. Thinking about a whole collection of them: picture each as the <b>point at its tip</b>. Then “all vectors on a line” is just the line, and “all 2D vectors” is just the plane.</p>
+          </div>
+
+          <h3>Span in three dimensions</h3>
+          <p>Two vectors in 3D that point in different directions span a <b>flat sheet through the origin</b>: turn the two scalars like knobs and the tip of the sum sweeps out the sheet. Add a third vector and two things can happen. If it already lies in the sheet, nothing new is reached. If it points out of the sheet, scaling it slides the sheet through all of space, and the span becomes all of 3D.</p>
+          <figure class="fig" data-fig="c2-span3d">
+            <figcaption>Lower the white vector into the sheet and it becomes redundant. Turn the view to see that the sheet really is flat.</figcaption>
+          </figure>
+
+          <h3>Dependent or independent</h3>
+          <div class="hb-def">
+            <p class="hb-tag">Definition</p>
+            <p>Vectors are <span class="term">linearly dependent</span> when one of them can be removed without shrinking the span. That vector is already a linear combination of the others, for example <span class="m">\uu = a\,\vv + b\,\ww</span>.</p>
+            <p>They are <span class="term">linearly independent</span> when every vector adds a new dimension to the span.</p>
+          </div>
+          <div class="hb-def">
+            <p class="hb-tag">Definition</p>
+            <p>A <span class="term">basis</span> of a space is a set of <b>linearly independent</b> vectors that <b>span</b> the space.</p>
+          </div>
+          <p>Both halves matter. “Span the space” means every vector can be written with these vectors. “Linearly independent” means none is wasted, so each vector can be written in <b>only one way</b>. That is exactly what coordinates need.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li><span class="m">\mat{x \\ y} = x\,\ihat + y\,\jhat</span>: coordinates scale the basis vectors.</li>
+              <li>Linear combination: scale, then add. Span: everything you can reach that way.</li>
+              <li>In 2D the span of two vectors is the plane, unless they line up (a line) or are both zero (a point).</li>
+              <li>Dependent means a vector is redundant. A basis spans the space with no redundant vector.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Are <span class="m">\mat{2 \\ 1}</span> and <span class="m">\mat{-4 \\ -2}</span> linearly independent? What is their span?</span></summary>
+              <div class="hb-q-a"><p>No. The second is −2 times the first, so they lie on one line. Their span is that line through the origin, not the plane.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>In 3D, <span class="m">\uu = \vv + \ww</span>. What is the span of all three?</span></summary>
+              <div class="hb-q-a"><p>Still the sheet spanned by <span class="m">\vv</span> and <span class="m">\ww</span> (if those two point in different directions). <span class="m">\uu</span> lies in the sheet, so it unlocks nothing new: the three are linearly dependent.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why can three vectors never be a basis of the 2D plane?</span></summary>
+              <div class="hb-q-a"><p>Two independent vectors already span the plane, so the third is inside their span. It is redundant, and a basis has no redundant vectors.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 3 · Linear transformations and matrices ═════════ -->
+        <section class="hb-ch" id="ch-3">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p><b>A matrix is a transformation of space.</b> Its columns are where <span class="m">\ihat</span> and <span class="m">\jhat</span> land, and every other vector follows from those two. The series calls this the one idea that makes all the others click.</p>
+          </div>
+
+          <h3>What “linear transformation” means</h3>
+          <p>A <span class="term">transformation</span> is a function: a vector goes in, a vector comes out. The word hints at movement. Picture every point of space sliding from where it is to where its output is.</p>
+          <p>A transformation is <span class="term">linear</span> when it obeys two rules: <b>all lines stay lines</b> (no curving), and <b>the origin stays put</b>. One test covers both: <b>grid lines stay parallel and evenly spaced.</b></p>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c3-curvy"><p class="fig-sub"><b>Not linear:</b> lines get curved.</p></div>
+              <div class="fig-cell" data-fig="c3-shifted"><p class="fig-sub"><b>Not linear:</b> the origin moves.</p></div>
+              <div class="fig-cell" data-fig="c3-linear"><p class="fig-sub"><b>Linear:</b> parallel, evenly spaced, origin fixed.</p></div>
+            </div>
+            <figcaption>The grey grid is space before, the blue grid is space after. Check diagonal lines too: a transformation can keep the grid lines straight and still bend a diagonal.</figcaption>
+          </figure>
+
+          <h3>Follow the two basis vectors</h3>
+          <p>Take <span class="m">\cv{\vv} = \mat{-1 \\ 2}</span>, which means <span class="m">-1\,\ihat + 2\,\jhat</span>. Because grid lines stay parallel and evenly spaced, after the transformation <span class="m">\cv{\vv}</span> is <b>the same combination of the new basis vectors</b>: −1 times wherever <span class="m">\ihat</span> landed, plus 2 times wherever <span class="m">\jhat</span> landed.</p>
+          <figure class="fig" data-fig="c3-follow">
+            <figcaption>Here <span class="m">\ihat</span> lands on <span class="m">\ci{(1, -2)}</span> and <span class="m">\jhat</span> lands on <span class="m">\cj{(3, 0)}</span>. Press Play and watch the recipe “−1 of the first, 2 of the second” stay true the whole way.</figcaption>
+          </figure>
+          <p>So you never need to watch the animation. Record where <span class="m">\ihat</span> and <span class="m">\jhat</span> land and you can work out where any vector <span class="m">\mat{x \\ y}</span> goes:</p>
+          <div class="m">\mat{x \\ y} \;\longmapsto\; x\,\ci{\mat{1 \\ -2}} + y\,\cj{\mat{3 \\ 0}} = \mat{1x + 3y \\ -2x + 0y}</div>
+
+          <h3>The matrix</h3>
+          <p>A 2D linear transformation is completely described by <b>four numbers</b>. Pack them into a <span class="term">2×2 matrix</span>: the <span class="ink-i">first column</span> is where <span class="m">\ihat</span> lands, the <span class="ink-j">second column</span> is where <span class="m">\jhat</span> lands. Multiplying a matrix by a vector just computes where that vector lands.</p>
+          <div class="hb-key">
+            <p class="hb-tag">Matrix times vector</p>
+            <div class="m">\mat{\ci{a} & \cj{b} \\ \ci{c} & \cj{d}} \mat{x \\ y} = x\,\ci{\mat{a \\ c}} + y\,\cj{\mat{b \\ d}} = \mat{\ci{a}x + \cj{b}y \\ \ci{c}x + \cj{d}y}</div>
+            <p>Nothing to memorize: the columns are the new basis vectors, and the answer is a linear combination of them.</p>
+          </div>
+
+          <h3>Two matrices to know by sight</h3>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c3-rot"><p class="fig-sub"><b>Quarter turn</b> counterclockwise<br><span class="m">\mat{\ci{0} & \cj{-1} \\ \ci{1} & \cj{0}}</span></p></div>
+              <div class="fig-cell" data-fig="c3-shear"><p class="fig-sub"><b>Shear:</b> <span class="m">\ihat</span> stays, <span class="m">\jhat</span> leans over<br><span class="m">\mat{\ci{1} & \cj{1} \\ \ci{0} & \cj{1}}</span></p></div>
+            </div>
+            <figcaption>Read each matrix off the picture: the lime arrow’s landing spot is the first column, the orange arrow’s is the second.</figcaption>
+          </figure>
+
+          <h3>From a matrix back to the picture</h3>
+          <p>It works the other way too. Given a matrix such as <span class="m">\mat{\ci{1} & \cj{3} \\ \ci{2} & \cj{1}}</span>, picture <span class="m">\ihat</span> moving to <span class="m">\ci{(1, 2)}</span> and <span class="m">\jhat</span> moving to <span class="m">\cj{(3, 1)}</span>, with the rest of space following so that grid lines stay parallel and evenly spaced.</p>
+          <figure class="fig" data-fig="c3-lab">
+            <figcaption>The matrix lab. Drag the two arrows and read the matrix underneath. Try to make a rotation, a shear, a mirror flip, and a matrix that squishes everything onto one line.</figcaption>
+          </figure>
+          <p>That last case happens when the two columns are <b>linearly dependent</b>: one is a multiple of the other. Then the whole plane is squished onto the line those columns sit on.</p>
+          <figure class="fig" data-fig="c3-squish">
+            <figcaption>The columns <span class="m">\ci{(2, 1)}</span> and <span class="m">\cj{(-2, -1)}</span> lie on one line, so every output lies on it too.</figcaption>
+          </figure>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Linear means grid lines stay parallel and evenly spaced, and the origin does not move.</li>
+              <li>A linear transformation is fixed by where the basis vectors land.</li>
+              <li>The columns of a matrix are those landing spots.</li>
+              <li>Matrix times vector = <span class="m">x</span> times the first column plus <span class="m">y</span> times the second.</li>
+              <li>Every time you see a matrix, read it as a movement of space.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Compute <span class="m">\mat{1 & 3 \\ -2 & 0}\mat{2 \\ 1}</span> by thinking in columns.</span></summary>
+              <div class="hb-q-a"><p>2 of the first column plus 1 of the second: <span class="m">2\mat{1 \\ -2} + 1\mat{3 \\ 0} = \mat{5 \\ -4}</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What is the matrix that mirrors the plane left to right (across the <span class="m">y</span>-axis)?</span></summary>
+              <div class="hb-q-a"><p><span class="m">\ihat</span> lands on <span class="m">(-1, 0)</span> and <span class="m">\jhat</span> stays on <span class="m">(0, 1)</span>, so the matrix is <span class="m">\mat{-1 & 0 \\ 0 & 1}</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why is knowing where <span class="m">\ihat</span> and <span class="m">\jhat</span> land enough to know where everything lands?</span></summary>
+              <div class="hb-q-a"><p>Every vector is <span class="m">x\,\ihat + y\,\jhat</span>, and a linear transformation keeps that recipe: the output is <span class="m">x</span> times the new <span class="m">\ihat</span> plus <span class="m">y</span> times the new <span class="m">\jhat</span>.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 4 · Matrix multiplication as composition ═════════ -->
+        <section class="hb-ch" id="ch-4">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>Multiplying two matrices means <b>doing one transformation and then another</b>. The product is the single matrix that has the same total effect. Read it <b>right to left</b>.</p>
+          </div>
+
+          <h3>One transformation after another</h3>
+          <p>Rotate the plane a quarter turn, then shear it. The total effect is a new linear transformation, called the <span class="term">composition</span> of the two. Like any linear transformation it has its own matrix, and you find it the usual way: follow <span class="m">\ihat</span> and <span class="m">\jhat</span> to where they finally land.</p>
+          <figure class="fig" data-fig="c4-compose">
+            <figcaption>After both steps <span class="m">\ihat</span> sits on <span class="m">\ci{(1, 1)}</span> and <span class="m">\jhat</span> on <span class="m">\cj{(-1, 0)}</span>. Those are the columns of the product.</figcaption>
+          </figure>
+          <div class="m">\underbrace{\mat{1 & 1 \\ 0 & 1}}_{\text{shear}}\;\underbrace{\mat{0 & -1 \\ 1 & 0}}_{\text{rotation}} = \underbrace{\mat{\ci{1} & \cj{-1} \\ \ci{1} & \cj{0}}}_{\text{composition}}</div>
+          <div class="hb-trap">
+            <p class="hb-tag">Watch out: right to left</p>
+            <p>The matrix on the <b>right</b> is applied <b>first</b>. This comes from function notation: in <span class="m">f(g(x))</span> you also apply <span class="m">g</span> first. So “rotate, then shear” is written shear · rotation.</p>
+          </div>
+
+          <h3>Computing a product without the animation</h3>
+          <p>Take <span class="m">M_1 = \mat{\ci{1} & \cj{-2} \\ \ci{1} & \cj{0}}</span> and then <span class="m">M_2 = \mat{0 & 2 \\ 1 & 0}</span>. To find <span class="m">M_2 M_1</span>:</p>
+          <div class="hb-steps">
+            <ol>
+              <li><b>Follow <span class="m">\ihat</span>.</b> After <span class="m">M_1</span> it sits on the first column of <span class="m">M_1</span>, which is <span class="m">\ci{(1, 1)}</span>. Now apply <span class="m">M_2</span> to that vector:
+                <div class="m">\mat{0 & 2 \\ 1 & 0}\ci{\mat{1 \\ 1}} = 1\mat{0 \\ 1} + 1\mat{2 \\ 0} = \ci{\mat{2 \\ 1}}</div>
+              </li>
+              <li><b>Follow <span class="m">\jhat</span>.</b> After <span class="m">M_1</span> it sits on <span class="m">\cj{(-2, 0)}</span>. Apply <span class="m">M_2</span>:
+                <div class="m">\mat{0 & 2 \\ 1 & 0}\cj{\mat{-2 \\ 0}} = -2\mat{0 \\ 1} + 0\mat{2 \\ 0} = \cj{\mat{0 \\ -2}}</div>
+              </li>
+              <li><b>Write the two results as columns.</b>
+                <div class="m">M_2 M_1 = \mat{\ci{2} & \cj{0} \\ \ci{1} & \cj{-2}}</div>
+              </li>
+            </ol>
+          </div>
+          <p>The same reasoning with letters gives the formula you may have been asked to memorize. Each column of the product is the left matrix times a column of the right matrix:</p>
+          <div class="hb-key">
+            <p class="hb-tag">Matrix times matrix</p>
+            <div class="m">\mat{a & b \\ c & d}\mat{\ci{e} & \cj{f} \\ \ci{g} & \cj{h}} = \mat{a\ci{e} + b\ci{g} & a\cj{f} + b\cj{h} \\ c\ci{e} + d\ci{g} & c\cj{f} + d\cj{h}}</div>
+          </div>
+
+          <h3>Does the order matter?</h3>
+          <p>Yes. You can see it without computing anything:</p>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c4-order-a"><p class="fig-sub"><b>Shear, then rotate.</b><br><span class="m">\ihat \to \ci{(0, 1)},\ \jhat \to \cj{(-1, 1)}</span></p></div>
+              <div class="fig-cell" data-fig="c4-order-b"><p class="fig-sub"><b>Rotate, then shear.</b><br><span class="m">\ihat \to \ci{(1, 1)},\ \jhat \to \cj{(-1, 0)}</span></p></div>
+            </div>
+            <figcaption>Same two moves, different order, different result. In general <span class="m">AB \neq BA</span>.</figcaption>
+          </figure>
+
+          <h3>Associativity for free</h3>
+          <p>The rule <span class="m">(AB)C = A(BC)</span> is horrible to prove with numbers. With transformations there is nothing to prove: both sides say “apply <span class="m">C</span>, then <span class="m">B</span>, then <span class="m">A</span>”. The brackets only change how you group the same three steps, not their order.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>A product of matrices is one transformation followed by another, read right to left.</li>
+              <li>Column <span class="m">k</span> of <span class="m">AB</span> is <span class="m">A</span> times column <span class="m">k</span> of <span class="m">B</span>.</li>
+              <li>Order matters: <span class="m">AB \neq BA</span> in general.</li>
+              <li>Grouping does not: <span class="m">(AB)C = A(BC)</span>.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Without multiplying: what is <span class="m">\mat{0 & -1 \\ 1 & 0}\mat{0 & -1 \\ 1 & 0}</span>?</span></summary>
+              <div class="hb-q-a"><p>Two quarter turns make a half turn, which sends every vector to its opposite: <span class="m">\mat{-1 & 0 \\ 0 & -1}</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>In the product <span class="m">ABC</span>, which transformation happens first?</span></summary>
+              <div class="hb-q-a"><p><span class="m">C</span>, then <span class="m">B</span>, then <span class="m">A</span>. Read right to left.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Order usually matters. Think of two transformations where it does not.</span></summary>
+              <div class="hb-q-a"><p>Two rotations about the origin, for example. Or “scale everything by 2” with anything else: doubling before or after a rotation gives the same result. Picture it and you can see why.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 5 · Three-dimensional linear transformations ═════════ -->
+        <section class="hb-ch" id="ch-5">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>Nothing new happens in 3D. A transformation is still fixed by where the basis vectors land. There are now three of them, <span class="m">\ihat</span>, <span class="m">\jhat</span> and <span class="m">\khat</span>, so the matrix has <b>three columns and nine numbers</b>.</p>
+          </div>
+
+          <h3>Three basis vectors, three columns</h3>
+          <p>A 3D linear transformation moves all of space so that grid lines stay parallel and evenly spaced and the origin stays fixed. A full 3D grid is messy to look at, so follow only the basis vectors: <span class="m">\ihat</span> along <span class="m">x</span>, <span class="m">\jhat</span> along <span class="m">y</span>, and the new one, <span class="m">\khat</span>, along <span class="m">z</span>. Write where each one lands as a column.</p>
+          <figure class="fig" data-fig="c5-rot">
+            <figcaption>A quarter turn about the <span class="m">y</span>-axis. <span class="m">\ihat</span> swings down to <span class="m">\ci{(0, 0, -1)}</span>, <span class="m">\jhat</span> does not move, and <span class="m">\khat</span> swings round to <span class="m">\ck{(1, 0, 0)}</span>. The dashed cube is where space started.</figcaption>
+          </figure>
+          <div class="m">\text{quarter turn about } y \;=\; \mat{\ci{0} & \cj{0} & \ck{1} \\ \ci{0} & \cj{1} & \ck{0} \\ \ci{-1} & \cj{0} & \ck{0}}</div>
+
+          <h3>Where a vector lands</h3>
+          <p>The reasoning is the same as in 2D. The coordinates <span class="m">(x, y, z)</span> say how much of each basis vector to use, and that recipe still holds after the transformation:</p>
+          <div class="hb-key">
+            <p class="hb-tag">Matrix times vector in 3D</p>
+            <div class="m">\mat{\ci{a} & \cj{b} & \ck{c} \\ \ci{d} & \cj{e} & \ck{f} \\ \ci{g} & \cj{h} & \ck{i}} \mat{x \\ y \\ z} \allowbreak = x\,\ci{\mat{a \\ d \\ g}} + y\,\cj{\mat{b \\ e \\ h}} + z\,\ck{\mat{c \\ f \\ i}}</div>
+          </div>
+
+          <h3>Multiplying 3D matrices</h3>
+          <p>Two 3×3 matrices multiplied together still mean: apply the right one, then the left one. This matters in computer graphics and robotics. A complicated rotation in 3D is hard to describe directly, but easy to build as a composition of simple rotations.</p>
+          <p>To compute the product, do what chapter 4 did: each column of the right matrix is a vector, and the left matrix tells you where it lands. That gives the three columns of the product.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>3D: three basis vectors, a 3×3 matrix, nine numbers.</li>
+              <li>The columns are where <span class="m">\ihat</span>, <span class="m">\jhat</span> and <span class="m">\khat</span> land.</li>
+              <li>Matrix times vector and matrix times matrix work exactly as in 2D.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>What is the matrix for a quarter turn about the <span class="m">z</span>-axis (counterclockwise seen from above)?</span></summary>
+              <div class="hb-q-a"><p><span class="m">\ihat</span> goes to <span class="m">(0, 1, 0)</span>, <span class="m">\jhat</span> goes to <span class="m">(-1, 0, 0)</span>, and <span class="m">\khat</span> stays: <span class="m">\mat{0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1}</span>. The top-left corner is the 2D rotation from chapter 3.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Which matrix doubles every height (<span class="m">z</span>) and leaves <span class="m">x</span> and <span class="m">y</span> alone?</span></summary>
+              <div class="hb-q-a"><p>Only <span class="m">\khat</span> moves, to <span class="m">(0, 0, 2)</span>: <span class="m">\mat{1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2}</span>.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 6 · The determinant ═════════ -->
+        <section class="hb-ch" id="ch-6">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>The <b>determinant</b> of a transformation is the factor by which it <b>scales areas</b> (volumes in 3D). A <b>negative</b> determinant means space was flipped over. A determinant of <b>zero</b> means space was squished into a lower dimension.</p>
+          </div>
+
+          <h3>How much does a transformation stretch space?</h3>
+          <p>Watch the 1×1 square that sits on <span class="m">\ihat</span> and <span class="m">\jhat</span>. Its area starts at 1, so its area afterwards <b>is</b> the scaling factor.</p>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c6-scale"><p class="fig-sub"><span class="m">\mat{\ci{3} & \cj{0} \\ \ci{0} & \cj{2}}</span><br>The square becomes a 3×2 rectangle: areas are scaled by <b>6</b>.</p></div>
+              <div class="fig-cell" data-fig="c6-shear"><p class="fig-sub"><span class="m">\mat{\ci{1} & \cj{1} \\ \ci{0} & \cj{1}}</span><br>A shear slants the square, but base and height stay 1: areas are scaled by <b>1</b>.</p></div>
+            </div>
+            <figcaption>Two transformations, two scaling factors.</figcaption>
+          </figure>
+          <p><b>Why one square is enough.</b> Grid lines stay parallel and evenly spaced, so every grid square, of any size, changes in the same way. Any other shape can be filled with tiny grid squares as closely as you like. So every area in the plane is scaled by the same single number.</p>
+          <div class="hb-def">
+            <p class="hb-tag">Definition</p>
+            <p>The <span class="term">determinant</span> of a transformation is the factor by which it scales the area of any region.</p>
+          </div>
+          <ul>
+            <li><span class="m">\det = 3</span>: every area becomes three times as large.</li>
+            <li><span class="m">\det = \tfrac12</span>: every area is squished to half.</li>
+            <li><span class="m">\det = 0</span>: all of space is squished onto a line or a single point, so every area becomes zero.</li>
+          </ul>
+          <p>The last case is the useful one. <b>Checking whether the determinant is zero tells you whether the transformation squishes space into a smaller dimension.</b></p>
+
+          <h3>What a negative determinant means</h3>
+          <p>Some transformations flip space over, like turning a sheet of paper onto its other side. They <span class="term">invert the orientation</span> of space. You can tell from the basis vectors: at the start <span class="m">\jhat</span> is on the left of <span class="m">\ihat</span>. If it ends up on the right, space was flipped, and the determinant is negative. Its absolute value is still the area factor.</p>
+          <figure class="fig" data-fig="c6-flip">
+            <figcaption>Swing <span class="m">\ihat</span> toward <span class="m">\jhat</span>. The area shrinks, hits zero when they line up, and keeps going into the negatives. That is why a flip is naturally a negative area factor.</figcaption>
+          </figure>
+          <p>Example: <span class="m">\det\mat{\ci{1} & \cj{2} \\ \ci{1} & \cj{-1}} = -3</span>. Space is flipped over and areas are scaled by 3.</p>
+
+          <h3>In three dimensions: volume</h3>
+          <p>In 3D the determinant is the factor by which <b>volumes</b> are scaled. Watch the 1×1×1 cube on <span class="m">\ihat</span>, <span class="m">\jhat</span>, <span class="m">\khat</span>. It becomes a slanted box called a <span class="term">parallelepiped</span>, and the determinant is that box’s volume.</p>
+          <figure class="fig" data-fig="c6-3d">
+            <figcaption>The dashed cube has volume 1. The purple box is what the transformation makes of it.</figcaption>
+          </figure>
+          <ul>
+            <li><b>Zero</b> determinant: space is squished onto a plane, a line or a point. This happens exactly when the columns are <b>linearly dependent</b>.</li>
+            <li><b>Negative</b> determinant: orientation is flipped. Test it with the <span class="term">right-hand rule</span>: point your right forefinger along <span class="m">\ihat</span> and your middle finger along <span class="m">\jhat</span>; your thumb then points along <span class="m">\khat</span>. If after the transformation this only works with your left hand, the determinant is negative.</li>
+          </ul>
+
+          <h3>Computing it</h3>
+          <div class="hb-key">
+            <p class="hb-tag">Determinant of a 2×2 matrix</p>
+            <div class="m">\det\mat{\ci{a} & \cj{b} \\ \ci{c} & \cj{d}} = \ci{a}\cj{d} - \cj{b}\ci{c}</div>
+          </div>
+          <p><b>Where the formula comes from.</b> If <span class="m">b = c = 0</span>, then <span class="m">\ihat</span> is stretched by <span class="m">a</span> and <span class="m">\jhat</span> by <span class="m">d</span>: the unit square becomes an <span class="m">a \times d</span> rectangle. If only one of <span class="m">b</span>, <span class="m">c</span> is zero, you get a parallelogram with base <span class="m">a</span> and height <span class="m">d</span>, still area <span class="m">ad</span>. When both are non-zero, the term <span class="m">bc</span> is how much the parallelogram is stretched or squished along the diagonal:</p>
+          <figure class="fig" data-fig="c6-adbc">
+            <figcaption>The big rectangle is <span class="m">(a+b)(c+d)</span>. Remove the two blue rectangles and the four grey triangles, and <span class="m">ad - bc</span> is left.</figcaption>
+          </figure>
+          <figure class="fig" data-fig="c6-lab">
+            <figcaption>The determinant lab. Drag the arrows: make the area 1, make it 0, then pull <span class="m">\jhat</span> across to the right of <span class="m">\ihat</span> and watch the sign change.</figcaption>
+          </figure>
+          <p>For a 3×3 matrix there is a formula too. It is here for reference; the meaning matters far more than the arithmetic:</p>
+          <div class="m">\begin{aligned} \det\mat{a & b & c \\ d & e & f \\ g & h & i} = {} & a\det\mat{e & f \\ h & i} - b\det\mat{d & f \\ g & i} \\[4pt] & + c\det\mat{d & e \\ g & h} \end{aligned}</div>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Determinant = area scaling factor in 2D, volume scaling factor in 3D.</li>
+              <li>Negative: orientation is flipped. Zero: space collapses to a lower dimension, and the columns are linearly dependent.</li>
+              <li>For a 2×2 matrix it is <span class="m">ad - bc</span>.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Explain in one sentence why <span class="m">\det(M_1 M_2) = \det(M_1)\det(M_2)</span>.</span></summary>
+              <div class="hb-q-a"><p>Doing <span class="m">M_2</span> scales every area by <span class="m">\det(M_2)</span>, then doing <span class="m">M_1</span> scales the result by <span class="m">\det(M_1)</span>, so the two steps together scale areas by the product.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What is <span class="m">\det\mat{2 & 4 \\ 1 & 2}</span>, and what does the answer say about the columns?</span></summary>
+              <div class="hb-q-a"><p><span class="m">2\cdot 2 - 4\cdot 1 = 0</span>. The columns are linearly dependent (the second is twice the first), so the plane is squished onto a line.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>A rotation never stretches anything. What is its determinant? And a mirror flip’s?</span></summary>
+              <div class="hb-q-a"><p>A rotation keeps areas and orientation: <span class="m">\det = 1</span>. A mirror flip keeps areas but flips orientation: <span class="m">\det = -1</span>.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 7 · Inverse matrices, column space and null space ═════════ -->
+        <section class="hb-ch" id="ch-7">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>A system of linear equations is the question <span class="m">A\xx = \vv</span>: <b>which vector <span class="m">\xx</span> lands on <span class="m">\vv</span>?</b> If <span class="m">A</span> does not squish space, play it backwards with <span class="m">A^{-1}</span>. If it does, the <b>column space</b> says whether an answer exists and the <b>null space</b> says what the set of answers looks like.</p>
+          </div>
+
+          <h3>Linear systems are matrix equations</h3>
+          <p>A system of equations is <span class="term">linear</span> when each unknown is only multiplied by a constant and the results are only added. No powers, no <span class="m">\sin</span>, no unknowns multiplied together. Line the unknowns up on the left, put the constants on the right, and it packs into one equation:</p>
+          <div class="m">\begin{aligned} 2x + 5y + 3z &= -3 \\ 4x + 0y + 8z &= 0 \\ 1x + 3y + 0z &= 2 \end{aligned} \qquad\Longleftrightarrow\qquad \underbrace{\mat{2 & 5 & 3 \\ 4 & 0 & 8 \\ 1 & 3 & 0}}_{A}\underbrace{\mat{x \\ y \\ z}}_{\xx} = \underbrace{\mat{-3 \\ 0 \\ 2}}_{\vv}</div>
+          <p>This is more than tidy notation. <span class="m">A</span> is a transformation, so solving <span class="m">A\xx = \vv</span> means <b>looking for the vector that lands on <span class="m">\vv</span></b>. Here it is for the two equations <span class="m">2x + 2y = -4</span> and <span class="m">1x + 3y = -1</span>:</p>
+          <figure class="fig" data-fig="c7-system">
+            <figcaption>Press Play: the white vector starts at the unknown <span class="m">\cw{\xx}</span> and is carried onto <span class="m">\cv{\vv}</span>. Drag the slider backwards to rewind. Rewinding is <span class="m">A^{-1}</span>.</figcaption>
+          </figure>
+
+          <h3>Case 1: the determinant is not zero</h3>
+          <p>Space is not squished, so exactly one vector lands on <span class="m">\vv</span>. Find it by playing the transformation in reverse. The reverse is itself a linear transformation, the <span class="term">inverse</span> <span class="m">A^{-1}</span>. If <span class="m">A</span> is a quarter turn counterclockwise, <span class="m">A^{-1}</span> is a quarter turn clockwise. If <span class="m">A</span> shears to the right, <span class="m">A^{-1}</span> shears to the left.</p>
+          <figure class="fig" data-fig="c7-undo">
+            <figcaption>Doing <span class="m">A</span> and then <span class="m">A^{-1}</span> leaves everything where it began. The matrix that does nothing is the <span class="term">identity</span> <span class="m">I</span>, with columns <span class="m">\ci{(1, 0)}</span> and <span class="m">\cj{(0, 1)}</span>.</figcaption>
+          </figure>
+          <div class="hb-key">
+            <p class="hb-tag">Solving with the inverse</p>
+            <div class="m">A^{-1}A = I \qquad\qquad A\xx = \vv \;\;\Longrightarrow\;\; \xx = A^{-1}\vv</div>
+            <p>For a 2×2 matrix the inverse can be written down: <span class="m">\mat{a & b \\ c & d}^{-1} = \dfrac{1}{ad - bc}\mat{d & -b \\ -c & a}</span>. The determinant sits underneath, which is why a zero determinant leaves no inverse. For larger matrices a computer does it.</p>
+          </div>
+
+          <h3>Case 2: the determinant is zero</h3>
+          <p>Now space is squished into a lower dimension and <b>there is no inverse</b>. You cannot un-squish a line into a plane: a function gives one output for each input, and un-squishing would need a single point to spread back out into a whole line of vectors.</p>
+          <p>A solution can still exist, but only if you are lucky: <span class="m">\vv</span> must happen to lie in the squished space.</p>
+          <figure class="fig" data-fig="c7-rank">
+            <figcaption>The plane collapses onto the blue line. Outputs exist only on that line. Meanwhile the whole pink line of inputs lands on the origin.</figcaption>
+          </figure>
+
+          <h3>Rank and column space</h3>
+          <div class="hb-def">
+            <p class="hb-tag">Definitions</p>
+            <p>The <span class="term">column space</span> of <span class="m">A</span> is the set of all possible outputs <span class="m">A\xx</span>. The columns are where the basis vectors land, so it is the <b>span of the columns</b>.</p>
+            <p>The <span class="term">rank</span> is the number of dimensions in the column space. A matrix has <span class="term">full rank</span> when the rank equals the number of columns: nothing is squished.</p>
+          </div>
+          <p><span class="m">A\xx = \vv</span> has a solution exactly when <span class="m">\vv</span> is in the column space. “Zero determinant” does not say how badly space was squished; rank does. A 3×3 matrix of rank 2 squishes space onto a plane; rank 1 squishes it onto a line, and a solution is much less likely.</p>
+
+          <h3>Null space</h3>
+          <div class="hb-def">
+            <p class="hb-tag">Definition</p>
+            <p>The <span class="term">null space</span> (or <span class="term">kernel</span>) of <span class="m">A</span> is the set of all vectors that land on the origin: every <span class="m">\xx</span> with <span class="m">A\xx = \zero</span>.</p>
+          </div>
+          <p>The zero vector is always in it, because the origin never moves. With full rank it is the only one. When space is squished, a whole line or plane of vectors is crushed onto the origin:</p>
+          <div class="hb-table-wrap">
+            <table class="hb-table">
+              <thead><tr><th>3×3 matrix of rank</th><th>Column space (the outputs)</th><th>Null space (lands on zero)</th></tr></thead>
+              <tbody>
+                <tr><td><span class="mono">3</span> (full rank)</td><td>All of 3D space</td><td>Only the origin</td></tr>
+                <tr><td><span class="mono">2</span></td><td>A plane through the origin</td><td>A line through the origin</td></tr>
+                <tr><td><span class="mono">1</span></td><td>A line through the origin</td><td>A plane through the origin</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In terms of equations: when <span class="m">\vv = \zero</span>, the null space is the set of all solutions.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li><span class="m">A\xx = \vv</span> asks which input lands on <span class="m">\vv</span>.</li>
+              <li><span class="m">\det A \neq 0</span>: one solution, <span class="m">\xx = A^{-1}\vv</span>.</li>
+              <li><span class="m">\det A = 0</span>: no inverse. A solution exists only if <span class="m">\vv</span> is in the column space.</li>
+              <li>Rank counts the dimensions of the output. The null space is everything that gets crushed to zero.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span><span class="m">A = \mat{1 & 2 \\ 2 & 4}</span>. What are its rank, column space and null space?</span></summary>
+              <div class="hb-q-a"><p>The second column is twice the first, so the rank is 1. The column space is the line through <span class="m">(1, 2)</span>. The null space is every vector with <span class="m">x + 2y = 0</span>: the line through <span class="m">(-2, 1)</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why can a matrix with determinant zero not have an inverse?</span></summary>
+              <div class="hb-q-a"><p>It sends many different inputs to the same output (a whole line lands on each point). An inverse would have to send that one point back to all of them at once, and a function cannot do that.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>If <span class="m">\det A = 0</span>, how many solutions can <span class="m">A\xx = \vv</span> have?</span></summary>
+              <div class="hb-q-a"><p>None, if <span class="m">\vv</span> is outside the column space. Infinitely many, if it is inside: take one solution and add any vector of the null space. Never exactly one.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 8 · Nonsquare matrices ═════════ -->
+        <section class="hb-ch" id="ch-8">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>A matrix does not have to be square. The <b>number of columns</b> is the dimension of the input space, and the <b>number of rows</b> is the dimension of the output space. A non-square matrix is a transformation <b>between dimensions</b>.</p>
+          </div>
+
+          <h3>From 2D into 3D: a 3×2 matrix</h3>
+          <p>Encoding the transformation works as always: see where each basis vector lands and write the landing spots as columns. The input is 2D, so there are two basis vectors and <b>two columns</b>. Each lands somewhere in 3D, so each column has <b>three coordinates</b>.</p>
+          <figure class="fig" data-fig="c8-2to3">
+            <figcaption>The flat 2D grid is laid into 3D space as a tilted sheet. The sheet is the column space: a 2D plane through the origin of 3D space.</figcaption>
+          </figure>
+          <p>This matrix still has <b>full rank</b>: the column space has two dimensions, the same as the input, so nothing was squished. The inputs and outputs just live in different spaces.</p>
+
+          <h3>From 3D down to 2D: a 2×3 matrix</h3>
+          <p>Three columns mean three basis vectors, so the input is 3D. Two rows mean each landing spot has only two coordinates, so the output is 2D. All of space is flattened onto a plane:</p>
+          <div class="m">\mat{\ci{3} & \cj{1} & \ck{4} \\ \ci{1} & \cj{5} & \ck{9}} \qquad \ihat \to \ci{\mat{3 \\ 1}},\quad \jhat \to \cj{\mat{1 \\ 5}},\quad \khat \to \ck{\mat{4 \\ 9}}</div>
+
+          <h3>From 2D to the number line: a 1×2 matrix</h3>
+          <p>One-dimensional space is just the number line. A transformation from 2D to 1D takes in a vector and gives back a single number. Each basis vector lands on a number, so the matrix has two columns with one entry each.</p>
+          <p>Grid lines are no help for picturing this one. Use a different test for linearity: <b>a row of evenly spaced dots must stay evenly spaced</b> when it lands on the number line.</p>
+          <figure class="fig" data-fig="c8-2to1">
+            <figcaption><span class="m">\ihat</span> lands on <span class="m">\ci{1}</span> and <span class="m">\jhat</span> lands on <span class="m">\cj{-2}</span>. The white dots are evenly spaced above and still evenly spaced below. Drag <span class="m">\cv{\vv}</span> to see where any vector lands.</figcaption>
+          </figure>
+          <p>Keep this last kind of transformation in mind. It is the key to the dot product in the next chapter.</p>
+
+          <div class="hb-table-wrap">
+            <table class="hb-table">
+              <thead><tr><th>Matrix shape (rows × columns)</th><th>Takes</th><th>Gives</th></tr></thead>
+              <tbody>
+                <tr><td><span class="mono">2 × 2</span></td><td>2D vectors</td><td>2D vectors</td></tr>
+                <tr><td><span class="mono">3 × 2</span></td><td>2D vectors</td><td>3D vectors</td></tr>
+                <tr><td><span class="mono">2 × 3</span></td><td>3D vectors</td><td>2D vectors</td></tr>
+                <tr><td><span class="mono">1 × 2</span></td><td>2D vectors</td><td>Numbers</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Columns = number of input dimensions. Rows = number of output dimensions.</li>
+              <li>The columns are still where the basis vectors land.</li>
+              <li>A 1×2 matrix turns 2D vectors into numbers.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>A matrix has 4 rows and 7 columns. What does it take in and what does it give out?</span></summary>
+              <div class="hb-q-a"><p>It takes 7-dimensional vectors (seven columns, one per basis vector) and gives 4-dimensional vectors (each landing spot has four coordinates).</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Can a 3×2 matrix have a column space that fills all of 3D?</span></summary>
+              <div class="hb-q-a"><p>No. The column space is the span of only two columns, so it is at most a plane.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What does <span class="m">\mat{1 & 0 & 0 \\ 0 & 1 & 0}</span> do to a 3D vector?</span></summary>
+              <div class="hb-q-a"><p>It keeps <span class="m">x</span> and <span class="m">y</span> and throws <span class="m">z</span> away: <span class="m">\khat</span> lands on zero. It is the shadow of the vector on the floor.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 9 · Dot products and duality ═════════ -->
+        <section class="hb-ch" id="ch-9">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>The dot product has two faces: <b>multiply matching coordinates and add</b>, or <b>project one vector onto the other and multiply the lengths</b>. They agree because every vector is secretly also a transformation that sends space to the number line. That link is called <b>duality</b>.</p>
+          </div>
+
+          <h3>The standard introduction</h3>
+          <p><b>With numbers:</b> pair up the coordinates, multiply each pair, add the results.</p>
+          <div class="m">\cv{\mat{1 \\ 2}} \cdot \cw{\mat{3 \\ 4}} = \cv{1}\cdot\cw{3} + \cv{2}\cdot\cw{4} = 11</div>
+          <p><b>With a picture:</b> project <span class="m">\cw{\ww}</span> onto the line through <span class="m">\cv{\vv}</span>. The dot product is the length of that projection times the length of <span class="m">\cv{\vv}</span>. If the projection points the opposite way from <span class="m">\cv{\vv}</span>, the result is negative.</p>
+          <figure class="fig" data-fig="c9-proj">
+            <figcaption>Drag both tips. The thick white arrow is the shadow of <span class="m">\cw{\ww}</span> on the line through <span class="m">\cv{\vv}</span>. The coordinate sum and “shadow × length” always give the same number.</figcaption>
+          </figure>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c9-pos"><p class="fig-sub"><b>Same general direction</b><br><span class="m">\vv\cdot\ww \gt 0</span></p></div>
+              <div class="fig-cell" data-fig="c9-zero"><p class="fig-sub"><b>Perpendicular</b><br><span class="m">\vv\cdot\ww = 0</span></p></div>
+              <div class="fig-cell" data-fig="c9-neg"><p class="fig-sub"><b>Opposing directions</b><br><span class="m">\vv\cdot\ww \lt 0</span></p></div>
+            </div>
+            <figcaption>The sign of a dot product tells you how two vectors are pointing relative to each other. This is its most common use.</figcaption>
+          </figure>
+
+          <h3>Why the order does not matter</h3>
+          <p>The picture treats the two vectors differently, yet <span class="m">\vv\cdot\ww = \ww\cdot\vv</span>. Here is why. If the vectors have the same length, projecting <span class="m">\ww</span> onto <span class="m">\vv</span> is the mirror image of projecting <span class="m">\vv</span> onto <span class="m">\ww</span>: same answer. Now double <span class="m">\vv</span>. Projecting <span class="m">\ww</span> onto it: the shadow is unchanged but the vector it falls on is twice as long. Projecting <span class="m">2\vv</span> onto <span class="m">\ww</span>: the shadow is twice as long and <span class="m">\ww</span> is unchanged. Either way the result doubles:</p>
+          <div class="m">(2\vv)\cdot\ww = 2\,(\vv\cdot\ww)</div>
+
+          <h3>The real question: why do the two faces agree?</h3>
+          <p>Why should “multiply coordinates and add” have anything to do with projection? The answer goes through the 1×2 matrices of chapter 8. Applying such a matrix to a vector is, number for number, a dot product:</p>
+          <div class="m">\mat{\cp{u_x} & \cp{u_y}}\cv{\mat{x \\ y}} = \cp{u_x}\cv{x} + \cp{u_y}\cv{y} = \cp{\mat{u_x \\ u_y}}\cdot\cv{\mat{x \\ y}}</div>
+          <p>So a 1×2 matrix is a vector tipped on its side. That looks like a coincidence of notation. The next figure shows it is not.</p>
+
+          <h3>Projection is a linear transformation</h3>
+          <p>Lay a copy of the number line diagonally through the origin, and let <span class="m">\cp{\uhat}</span> be the unit vector that ends where the number 1 sits. Now define a function: <b>project each 2D vector onto this line and read off the number it lands on</b>. This function is linear (evenly spaced dots stay evenly spaced), so it has a 1×2 matrix. Its columns are the numbers that <span class="m">\ihat</span> and <span class="m">\jhat</span> land on.</p>
+          <figure class="fig" data-fig="c9-uhat">
+            <figcaption>The symmetry argument. <span class="m">\ihat</span> and <span class="m">\cp{\uhat}</span> both have length 1, so the shadow of <span class="m">\ihat</span> on the slanted line is the mirror image of the shadow of <span class="m">\cp{\uhat}</span> on the <span class="m">x</span>-axis. The two thick lime segments are always equal, and the second is just <span class="m">u_x</span>.</figcaption>
+          </figure>
+          <p>So <span class="m">\ihat</span> lands on <span class="m">u_x</span> and, by the same argument, <span class="m">\jhat</span> lands on <span class="m">u_y</span>. The matrix of “project onto the line” is <span class="m">\mat{u_x & u_y}</span>: the coordinates of <span class="m">\cp{\uhat}</span> on their side. That is why <b>taking a dot product with a unit vector means projecting onto it.</b></p>
+          <figure class="fig" data-fig="c9-dual">
+            <figcaption>Drag <span class="m">\cv{\vv}</span>: the number it lands on is <span class="m">\cp{\uhat}\cdot\cv{\vv}</span>. Then stretch <span class="m">\cp{\uhat}</span>: every entry of the matrix is multiplied by the same factor, so the result is “project, then multiply by the length”. That is the dot product with any vector.</figcaption>
+          </figure>
+
+          <h3>Duality</h3>
+          <div class="hb-def">
+            <p class="hb-tag">The lesson</p>
+            <p>Whenever you have a linear transformation whose output is the number line, however it was defined, there is <b>exactly one vector</b> that matches it: applying the transformation is the same as taking the dot product with that vector. The vector is called the <span class="term">dual vector</span> of the transformation.</p>
+          </div>
+          <div class="hb-flow">
+            <div><small>A vector</small><span class="m">\cp{\mat{u_x \\ u_y}}</span></div>
+            <div><small>tip it over</small><span class="m">\mat{\cp{u_x} & \cp{u_y}}</span></div>
+            <div><small>a transformation</small>2D vectors in, numbers out</div>
+          </div>
+          <p>So a vector can be read in two ways: as an arrow in space, or as the embodiment of a linear transformation to the number line. Sometimes the second reading is the one that explains what is going on. Chapter 11 uses it to explain the cross product.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li><span class="m">\vv\cdot\ww</span> = multiply matching coordinates and add = (shadow of <span class="m">\ww</span> on <span class="m">\vv</span>) × (length of <span class="m">\vv</span>).</li>
+              <li>Positive: same general direction. Zero: perpendicular. Negative: opposing.</li>
+              <li>A 1×2 matrix and a 2D vector are the same data. Applying the matrix = dotting with the vector.</li>
+              <li>Duality: a linear transformation to the number line ↔ one vector.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>What does <span class="m">\vv\cdot\vv</span> give?</span></summary>
+              <div class="hb-q-a"><p>The shadow of <span class="m">\vv</span> on itself is all of <span class="m">\vv</span>, so it is the length times the length: <span class="m">\vv\cdot\vv = \lVert\vv\rVert^2</span>. In coordinates, <span class="m">x^2 + y^2</span>, which is the Pythagorean theorem.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>A function takes <span class="m">\mat{x \\ y}</span> to the number <span class="m">3x - y</span>. Which vector is its dual?</span></summary>
+              <div class="hb-q-a"><p>Its matrix is <span class="m">\mat{3 & -1}</span>, so its dual vector is <span class="m">\mat{3 \\ -1}</span>: the function is “dot with <span class="m">(3, -1)</span>”.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Are <span class="m">\mat{2 \\ 3}</span> and <span class="m">\mat{-3 \\ 2}</span> perpendicular?</span></summary>
+              <div class="hb-q-a"><p>Yes: <span class="m">2\cdot(-3) + 3\cdot 2 = 0</span>. A zero dot product means the shadow of one on the other is the zero vector.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 10 · Cross products ═════════ -->
+        <section class="hb-ch" id="ch-10">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>In 2D, <span class="m">\vv\times\ww</span> is the <b>signed area</b> of the parallelogram the two vectors span. In 3D, the true cross product is a <b>vector</b>: its length is that area and it points at right angles to the parallelogram, in the direction given by the right-hand rule.</p>
+          </div>
+
+          <h3>The 2D version: a signed area</h3>
+          <p>Put a copy of <span class="m">\cv{\vv}</span> at the tip of <span class="m">\cw{\ww}</span> and a copy of <span class="m">\cw{\ww}</span> at the tip of <span class="m">\cv{\vv}</span>. The four arrows enclose a parallelogram, and <span class="m">\cv{\vv}\times\cw{\ww}</span> is its area, with a sign:</p>
+          <ul>
+            <li><span class="m">\cv{\vv}</span> on the <b>right</b> of <span class="m">\cw{\ww}</span>: positive.</li>
+            <li><span class="m">\cv{\vv}</span> on the <b>left</b> of <span class="m">\cw{\ww}</span>: negative.</li>
+          </ul>
+          <p>To remember which is which: <span class="m">\ihat\times\jhat</span> must be <span class="m">+1</span>, and <span class="m">\ihat</span> is on the right of <span class="m">\jhat</span>. Order matters: swapping the two flips the sign, <span class="m">\ww\times\vv = -(\vv\times\ww)</span>.</p>
+          <figure class="fig" data-fig="c10-2d">
+            <figcaption>Drag the tips. The area is largest when the vectors are perpendicular and zero when they line up. Swing <span class="m">\cv{\vv}</span> across <span class="m">\cw{\ww}</span> and the area turns grey: it is now negative.</figcaption>
+          </figure>
+          <div class="hb-key">
+            <p class="hb-tag">2D cross product</p>
+            <div class="m">\cv{\vv}\times\cw{\ww} = \det\mat{\cv{v_1} & \cw{w_1} \\ \cv{v_2} & \cw{w_2}} = \cv{v_1}\cw{w_2} - \cw{w_1}\cv{v_2}</div>
+            <p><b>Why the determinant?</b> The matrix with columns <span class="m">\vv</span> and <span class="m">\ww</span> moves <span class="m">\ihat</span> to <span class="m">\vv</span> and <span class="m">\jhat</span> to <span class="m">\ww</span>. It turns the unit square into exactly this parallelogram, and the determinant is the factor by which the square’s area (which was 1) changed. A negative sign means orientation flipped.</p>
+          </div>
+          <p>Two things to notice. The closer the vectors are to perpendicular, the larger the cross product. And scaling one vector scales the area: <span class="m">(3\vv)\times\ww = 3\,(\vv\times\ww)</span>.</p>
+
+          <h3>The true cross product: 3D in, 3D out</h3>
+          <p>Strictly, the cross product combines two 3D vectors into a <b>new 3D vector</b> <span class="m">\pp = \cv{\vv}\times\cw{\ww}</span>:</p>
+          <ul>
+            <li>Its <b>length</b> is the area of the parallelogram spanned by <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>.</li>
+            <li>Its <b>direction</b> is perpendicular to that parallelogram.</li>
+            <li>Of the two perpendicular directions, the <b>right-hand rule</b> picks one: forefinger along <span class="m">\cv{\vv}</span>, middle finger along <span class="m">\cw{\ww}</span>, and your thumb points along <span class="m">\cv{\vv}\times\cw{\ww}</span>.</li>
+          </ul>
+          <figure class="fig" data-fig="c10-3d">
+            <figcaption><span class="m">\cv{\vv}</span> points up with length 2 and <span class="m">\cw{\ww}</span> points along <span class="m">y</span> with length 2. They span a 2×2 square of area 4, so the cross product has length 4, and the right-hand rule sends it along negative <span class="m">x</span>: <span class="m">\vv\times\ww = -4\,\ihat</span>. Tilt <span class="m">\cw{\ww}</span> and the white arrow shrinks with the area.</figcaption>
+          </figure>
+
+          <h3>Computing it</h3>
+          <p>The usual recipe is a strange-looking determinant. Put the symbols <span class="m">\ihat</span>, <span class="m">\jhat</span>, <span class="m">\khat</span> in the first column, the coordinates of <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span> in the other two, and compute as if the symbols were numbers:</p>
+          <div class="hb-key">
+            <p class="hb-tag">3D cross product</p>
+            <div class="m">\begin{aligned} \cv{\vv}\times\cw{\ww} &= \det\mat{\ihat & \cv{v_1} & \cw{w_1} \\ \jhat & \cv{v_2} & \cw{w_2} \\ \khat & \cv{v_3} & \cw{w_3}} \\[6pt] &= \ihat\,(\cv{v_2}\cw{w_3} - \cv{v_3}\cw{w_2}) \\ &\quad + \jhat\,(\cv{v_3}\cw{w_1} - \cv{v_1}\cw{w_3}) \\ &\quad + \khat\,(\cv{v_1}\cw{w_2} - \cv{v_2}\cw{w_1}) \end{aligned}</div>
+            <p>Read off the three coefficients and you have the vector:</p>
+            <div class="m">\cv{\vv}\times\cw{\ww} = \mat{\cv{v_2}\cw{w_3} - \cv{v_3}\cw{w_2} \\ \cv{v_3}\cw{w_1} - \cv{v_1}\cw{w_3} \\ \cv{v_1}\cw{w_2} - \cv{v_2}\cw{w_1}}</div>
+          </div>
+          <p>What does it mean to put vectors inside a matrix? It looks like a notational trick, and students are told to trust that the result has the three geometric properties above. It is not a coincidence, and the next chapter explains why.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>2D: <span class="m">\vv\times\ww = \det[\vv\ \ww]</span>, the signed area of the parallelogram.</li>
+              <li>3D: a vector, perpendicular to both, with length equal to the area. Direction by the right-hand rule.</li>
+              <li>Order matters: <span class="m">\ww\times\vv = -(\vv\times\ww)</span>.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Compute <span class="m">\mat{-3 \\ 1}\times\mat{2 \\ 1}</span> and explain the sign.</span></summary>
+              <div class="hb-q-a"><p><span class="m">(-3)(1) - (2)(1) = -5</span>. The parallelogram has area 5, and the result is negative because the first vector is on the left of the second.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What is <span class="m">\vv\times\vv</span>?</span></summary>
+              <div class="hb-q-a"><p>Zero. A vector spans no parallelogram with itself: the area is 0. (In 3D, the zero vector.)</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>In 3D, what is <span class="m">\ihat\times\jhat</span>?</span></summary>
+              <div class="hb-q-a"><p><span class="m">\khat</span>. The two span a unit square of area 1, and the right-hand rule (forefinger along <span class="m">\ihat</span>, middle finger along <span class="m">\jhat</span>) points the thumb along <span class="m">\khat</span>.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 11 · Cross products in the light of linear transformations ═════════ -->
+        <section class="hb-ch" id="ch-11">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>The determinant trick for the cross product works because of <b>duality</b>. “The volume of the box made by <span class="m">(x, y, z)</span>, <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>” is a linear function from 3D to numbers, so it must be a dot product with one special vector. Arithmetic says that vector is what the trick computes. Geometry says it is perpendicular to <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span> with length equal to their parallelogram’s area. Same vector.</p>
+          </div>
+
+          <h3>The plan</h3>
+          <div class="hb-steps">
+            <ol>
+              <li>Use <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span> to define a linear transformation from 3D space to the number line.</li>
+              <li>By duality (chapter 9), that transformation is “dot product with some vector <span class="m">\cp{\pp}</span>”. Find <span class="m">\cp{\pp}</span>.</li>
+              <li>Find <span class="m">\cp{\pp}</span> twice, once with arithmetic and once with geometry, and compare.</li>
+            </ol>
+          </div>
+
+          <h3>Step 1: a function built from a determinant</h3>
+          <p>The 2D cross product was the determinant of <span class="m">[\vv\ \ww]</span>. In 3D a determinant needs three columns, so leave the first one free. Keep <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span> fixed and let the first column be a variable vector:</p>
+          <div class="m">f\!\left(\mat{x \\ y \\ z}\right) = \det\mat{x & \cv{v_1} & \cw{w_1} \\ y & \cv{v_2} & \cw{w_2} \\ z & \cv{v_3} & \cw{w_3}}</div>
+          <p>Geometrically (chapter 6), <span class="m">f</span> takes a vector and returns the <b>signed volume of the parallelepiped</b> it makes with <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>. The important fact: <b>this function is linear</b>.</p>
+
+          <h3>Step 2: duality gives a vector</h3>
+          <p>A linear function from 3D to the number line is a 1×3 matrix, and a 1×3 matrix is a vector on its side. So there must be a vector <span class="m">\cp{\pp}</span> with</p>
+          <div class="hb-key">
+            <p class="hb-tag">The question that defines p</p>
+            <div class="m">\cp{\mat{p_1 \\ p_2 \\ p_3}}\cdot\mat{x \\ y \\ z} = \det\mat{x & \cv{v_1} & \cw{w_1} \\ y & \cv{v_2} & \cw{w_2} \\ z & \cv{v_3} & \cw{w_3}} \qquad \text{for every } \mat{x \\ y \\ z}</div>
+          </div>
+
+          <h3>Step 3a: find p with arithmetic</h3>
+          <p>The left side is <span class="m">\cp{p_1}x + \cp{p_2}y + \cp{p_3}z</span>. Expand the determinant on the right and collect the terms that multiply <span class="m">x</span>, <span class="m">y</span> and <span class="m">z</span>:</p>
+          <div class="m">\begin{aligned} & x\,\underbrace{(\cv{v_2}\cw{w_3} - \cv{v_3}\cw{w_2})}_{\cp{p_1}} \\ {} + {} & y\,\underbrace{(\cv{v_3}\cw{w_1} - \cv{v_1}\cw{w_3})}_{\cp{p_2}} \\ {} + {} & z\,\underbrace{(\cv{v_1}\cw{w_2} - \cv{v_2}\cw{w_1})}_{\cp{p_3}} \end{aligned}</div>
+          <p>These are exactly the coefficients that land on <span class="m">\ihat</span>, <span class="m">\jhat</span> and <span class="m">\khat</span> in the trick from chapter 10. Writing the symbols in the first column is just a way of saying: read these three coefficients as the coordinates of a vector.</p>
+
+          <h3>Step 3b: find p with geometry</h3>
+          <p>Which vector <span class="m">\cp{\pp}</span> has the property that dotting it with <span class="m">(x, y, z)</span> gives the volume of the box? Compute that volume as <b>base × height</b>. The base is the parallelogram of <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>. The height is not the length of <span class="m">(x, y, z)</span> but only its component <b>perpendicular to the base</b>.</p>
+          <figure class="fig" data-fig="c11-volume">
+            <figcaption>Slide the top of the box sideways: the volume does not change. Only the height above the base matters. Push the height below zero and the volume turns negative.</figcaption>
+          </figure>
+          <p>So <span class="m">f</span> means: project <span class="m">(x, y, z)</span> onto the line perpendicular to <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>, then multiply by the area of the parallelogram. But “project onto a vector, then multiply by its length” is precisely a <b>dot product</b> with a vector that is:</p>
+          <ul>
+            <li>perpendicular to both <span class="m">\cv{\vv}</span> and <span class="m">\cw{\ww}</span>,</li>
+            <li>as long as the area of their parallelogram,</li>
+            <li>pointing the way the right-hand rule says, so that the signs match.</li>
+          </ul>
+
+          <h3>Putting it together</h3>
+          <p>Arithmetic and geometry both describe the dual vector of the same transformation, so they describe the same vector. The vector you get from the determinant trick <b>is</b> the perpendicular vector whose length is the area:</p>
+          <div class="m">\cp{\pp} = \cv{\vv}\times\cw{\ww}</div>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li><span class="m">(\vv\times\ww)\cdot\uu = \det[\uu\ \vv\ \ww]</span>: the volume of the box spanned by the three vectors.</li>
+              <li>Volume = (area of the base) × (height perpendicular to it): that is a dot product with a perpendicular vector.</li>
+              <li>The cross product is the dual vector of the “volume with <span class="m">\vv</span> and <span class="m">\ww</span>” function.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Use the volume picture to explain why <span class="m">(\vv\times\ww)\cdot\vv = 0</span>.</span></summary>
+              <div class="hb-q-a"><p>It is the volume of the box spanned by <span class="m">\vv</span>, <span class="m">\vv</span> and <span class="m">\ww</span>. Two of its edges are the same, so the box is flat and has no volume. A zero dot product means <span class="m">\vv\times\ww</span> is perpendicular to <span class="m">\vv</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why is the volume function linear in <span class="m">(x, y, z)</span>?</span></summary>
+              <div class="hb-q-a"><p>The volume is base × height, and the base is fixed. Doubling the input doubles its height above the base; adding two inputs adds their heights. So the output scales and adds exactly as the input does.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 12 · Cramer's rule, explained geometrically ═════════ -->
+        <section class="hb-ch" id="ch-12">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>The coordinates of a vector can be read as <b>areas</b>. A transformation multiplies every area by its determinant. So each unknown in <span class="m">A\xx = \vv</span> is <b>an area you can measure after the transformation, divided by <span class="m">\det A</span></b>. That is Cramer’s rule.</p>
+          </div>
+
+          <h3>The puzzle</h3>
+          <p>Take the system <span class="m">2x - y = 4</span>, <span class="m">0x + y = 2</span>. As in chapter 7, it asks: which input lands on the output?</p>
+          <div class="m">\mat{\ci{2} & \cj{-1} \\ \ci{0} & \cj{1}}\cv{\mat{x \\ y}} = \mat{4 \\ 2}</div>
+          <p>Assume <span class="m">\det A \neq 0</span>, so there is exactly one answer. (Cramer’s rule is not the fastest method. Gaussian elimination is. It is worth learning because it ties determinants and linear systems together.)</p>
+
+          <h3>An idea that is wrong, but close</h3>
+          <p>The coordinates of the unknown are dot products with the basis vectors: <span class="m">x = \xx\cdot\ihat</span> and <span class="m">y = \xx\cdot\jhat</span>. If dot products survived the transformation, you could compute them from the outputs, which you know. They do not survive: most transformations stretch vectors and change the angles between them.</p>
+          <div class="hb-def">
+            <p class="hb-tag">Side note: when it does work</p>
+            <p>Transformations that preserve dot products are called <span class="term">orthonormal</span>: the basis vectors stay perpendicular with length 1. These are the rotations, rigid motions with no stretching. For such a matrix the system is easy: <span class="m">x</span> is the first column dotted with the output, and <span class="m">y</span> is the second column dotted with the output.</p>
+          </div>
+          <p>So look for a different way to describe the coordinates, one that <b>does</b> behave predictably under a transformation.</p>
+
+          <h3>Coordinates as areas</h3>
+          <p>The parallelogram spanned by <span class="m">\ihat</span> and the vector <span class="m">\cv{\mat{x \\ y}}</span> has base 1 and height <span class="m">y</span>, so <b>its area is <span class="m">y</span></b>. The parallelogram spanned by the vector and <span class="m">\jhat</span> has base 1 and height <span class="m">x</span>, so <b>its area is <span class="m">x</span></b>. (Signed areas, so negative coordinates still work.)</p>
+          <figure class="fig" data-fig="c12-coords">
+            <figcaption>Drag the vector. The lime area is always its <span class="m">y</span>-coordinate and the orange area is always its <span class="m">x</span>-coordinate. A strange way to read coordinates, until you transform it.</figcaption>
+          </figure>
+          <p>In 3D the same works with volumes: the box spanned by <span class="m">\ihat</span>, <span class="m">\jhat</span> and a vector has a base of area 1, so its volume is the vector’s <span class="m">z</span>-coordinate.</p>
+
+          <h3>Areas all scale by the determinant</h3>
+          <p>Apply <span class="m">A</span>. The lime parallelogram becomes the one spanned by the first column of <span class="m">A</span> and the output vector. Its area was <span class="m">y</span>; now it is <span class="m">\det(A)\cdot y</span>. And you can compute that new area, because both of its sides are known.</p>
+          <figure class="fig" data-fig="c12-after">
+            <figcaption>Here the input is <span class="m">(3, 2)</span> and <span class="m">\det A = 2</span>. The lime area goes from 2 to 4 and the orange area from 3 to 6: both doubled.</figcaption>
+          </figure>
+          <div class="hb-key">
+            <p class="hb-tag">Cramer’s rule</p>
+            <div class="m">x = \frac{\det\mat{4 & \cj{-1} \\ 2 & \cj{1}}}{\det\mat{\ci{2} & \cj{-1} \\ \ci{0} & \cj{1}}} = \frac{6}{2} = 3 \qquad\qquad y = \frac{\det\mat{\ci{2} & 4 \\ \ci{0} & 2}}{\det\mat{\ci{2} & \cj{-1} \\ \ci{0} & \cj{1}}} = \frac{4}{2} = 2</div>
+            <p>To find an unknown, replace <b>its</b> column of <span class="m">A</span> with the output vector, take the determinant, and divide by <span class="m">\det A</span>.</p>
+          </div>
+          <p>Check: <span class="m">2\cdot 3 - 2 = 4</span> and <span class="m">0\cdot 3 + 2 = 2</span>. It works. In 3D the reasoning is the same with volumes: for <span class="m">z</span>, replace the third column with the output vector.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>A coordinate is the signed area (or volume) of the vector together with the other basis vectors.</li>
+              <li>After the transformation, that area is <span class="m">\det(A)</span> times the coordinate.</li>
+              <li>Unknown = the determinant of <span class="m">A</span> with that unknown’s column replaced by <span class="m">\vv</span>, divided by <span class="m">\det A</span>.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Solve <span class="m">x + 2y = 5</span>, <span class="m">3x + 4y = 6</span> with Cramer’s rule.</span></summary>
+              <div class="hb-q-a"><p><span class="m">\det A = 1\cdot 4 - 2\cdot 3 = -2</span>. Then <span class="m">x = \dfrac{5\cdot 4 - 2\cdot 6}{-2} = -4</span> and <span class="m">y = \dfrac{1\cdot 6 - 5\cdot 3}{-2} = 4.5</span>. Check: <span class="m">-4 + 9 = 5</span> and <span class="m">-12 + 18 = 6</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why does the rule break down when <span class="m">\det A = 0</span>?</span></summary>
+              <div class="hb-q-a"><p>You would divide by zero. Geometrically, every area is squished to zero, so measuring areas after the transformation tells you nothing about the areas before it.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why are dot products not good enough to recover the coordinates?</span></summary>
+              <div class="hb-q-a"><p>A general transformation does not preserve them: vectors that were perpendicular usually do not stay perpendicular. Areas are not preserved either, but they all change by the same known factor, <span class="m">\det A</span>.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 13 · Change of basis ═════════ -->
+        <section class="hb-ch" id="ch-13">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>The same vector has different coordinates in different bases. A matrix whose columns are another person’s basis vectors <b>translates her coordinates into ours</b>; its inverse translates ours into hers. To translate a whole transformation, wrap it: <span class="m">A^{-1} M A</span>.</p>
+          </div>
+
+          <h3>One vector, two descriptions</h3>
+          <p>When we write <span class="m">\mat{3 \\ 2}</span> we mean 3 of <span class="m">\ihat</span> plus 2 of <span class="m">\jhat</span>. Everything about our coordinate system (which way is “first”, how long a unit is) is packed into that choice of basis vectors.</p>
+          <p>Our friend Jennifer uses a different basis: <span class="m">\cw{\bb_1}</span> points up and to the right, <span class="m">\cp{\bb_2}</span> points up and to the left. In <b>our</b> coordinates they are</p>
+          <div class="m">\cw{\bb_1} = \cw{\mat{2 \\ 1}} \qquad \cp{\bb_2} = \cp{\mat{-1 \\ 1}}</div>
+          <p>but in <b>her</b> system they are simply <span class="m">\mat{1 \\ 0}</span> and <span class="m">\mat{0 \\ 1}</span>: they are what those coordinates mean in her world. We look at the same vectors in space and describe them in different languages.</p>
+          <figure class="fig" data-fig="c13-grids">
+            <figcaption>The grey square grid is ours, the blue slanted grid is Jennifer’s. Drag the vector: one arrow, two sets of coordinates. Our <span class="m">(3, 2)</span> is her <span class="m">(\tfrac53, \tfrac13)</span>.</figcaption>
+          </figure>
+          <div class="hb-def">
+            <p class="hb-tag">A grid is a choice</p>
+            <p>Space itself has no grid. A grid is only a way to picture a coordinate system, so it depends on the basis. The one thing everybody agrees on is the origin: it is what you get when you scale any vector by 0.</p>
+          </div>
+
+          <h3>From her language to ours</h3>
+          <p>Jennifer says <span class="m">\mat{-1 \\ 2}</span>. She means <span class="m">-1\,\bb_1 + 2\,\bb_2</span>. We know what her basis vectors look like in our coordinates, so compute it there:</p>
+          <div class="m">-1\,\ci{\mat{2 \\ 1}} + 2\,\cj{\mat{-1 \\ 1}} = \mat{-4 \\ 1}</div>
+          <p>Scaling the columns by the coordinates and adding is matrix–vector multiplication. So the translator is the matrix <span class="m">A</span> whose columns are her basis vectors, written in our language.</p>
+          <figure class="fig" data-fig="c13-translate">
+            <figcaption><span class="m">A</span> moves our grid onto hers. The dashed arrow is our misreading of <span class="m">(-1, 2)</span>; the transformation carries it to the vector she actually means.</figcaption>
+          </figure>
+          <div class="hb-trap">
+            <p class="hb-tag">Watch out: it feels backwards</p>
+            <p>As a picture, <span class="m">A</span> turns <b>our grid into her grid</b>. As numbers, it translates <b>her coordinates into ours</b>. Both are true. Think of it this way: it takes our <i>misconception</i> of what she means and moves it to what she really means.</p>
+          </div>
+
+          <h3>From our language to hers</h3>
+          <p>Go the other way with the inverse matrix, which plays the transformation backwards:</p>
+          <div class="m">A = \mat{\ci{2} & \cj{-1} \\ \ci{1} & \cj{1}} \qquad A^{-1} = \mat{\tfrac13 & \tfrac13 \\[2pt] -\tfrac13 & \tfrac23} \qquad A^{-1}\mat{3 \\ 2} = \mat{\tfrac53 \\[2pt] \tfrac13}</div>
+          <div class="hb-flow">
+            <div><small>Her coordinates → ours</small><b><span class="m">A</span></b>Multiply by the matrix of her basis vectors.</div>
+            <div><small>Our coordinates → hers</small><b><span class="m">A^{-1}</span></b>Multiply by its inverse.</div>
+          </div>
+
+          <h3>Translating a transformation</h3>
+          <p>Vectors are not the only things written in coordinates. Matrices are too. Our matrix for a quarter turn, <span class="m">M = \mat{0 & -1 \\ 1 & 0}</span>, records where <b>our</b> basis vectors land, in <b>our</b> coordinates. Jennifer needs a matrix that records where <b>her</b> basis vectors land, in <b>her</b> coordinates. Translating the columns of <span class="m">M</span> is not enough. Do it in three steps, for any vector written in her language:</p>
+          <div class="hb-flow">
+            <div><small>Start</small>A vector in her language</div>
+            <div><small>1 · apply <span class="m">A</span></small>The same vector in our language</div>
+            <div><small>2 · apply <span class="m">M</span></small>The rotated vector, in our language</div>
+            <div><small>3 · apply <span class="m">A^{-1}</span></small>The rotated vector, in her language</div>
+          </div>
+          <div class="hb-key">
+            <p class="hb-tag">The same transformation, as she sees it</p>
+            <div class="m">A^{-1} M A \allowbreak = \mat{\tfrac13 & \tfrac13 \\[2pt] -\tfrac13 & \tfrac23}\mat{0 & -1 \\ 1 & 0}\mat{2 & -1 \\ 1 & 1} \allowbreak = \mat{\tfrac13 & -\tfrac23 \\[2pt] \tfrac53 & -\tfrac13}</div>
+            <p>Read right to left, as always. The middle matrix is the transformation as we see it. The outer two are the change of perspective.</p>
+          </div>
+          <p>Whenever you meet an expression of the form <span class="m">A^{-1} M A</span>, read it as a kind of mathematical empathy: the same transformation, seen from someone else’s point of view. The next chapter shows why you would ever want that.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Coordinates only mean something once a basis is chosen.</li>
+              <li><span class="m">A</span> = her basis vectors as columns (in our coordinates): hers → ours.</li>
+              <li><span class="m">A^{-1}</span>: ours → hers.</li>
+              <li><span class="m">A^{-1} M A</span>: our transformation <span class="m">M</span>, written in her language.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Jennifer says <span class="m">\mat{1 \\ 1}</span>. What is that vector in our coordinates?</span></summary>
+              <div class="hb-q-a"><p>One of each of her basis vectors: <span class="m">\mat{2 \\ 1} + \mat{-1 \\ 1} = \mat{1 \\ 2}</span>.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What does Jennifer call our vector <span class="m">\mat{2 \\ 1}</span>? Answer without computing an inverse.</span></summary>
+              <div class="hb-q-a"><p><span class="m">\mat{1 \\ 0}</span>. Our <span class="m">(2, 1)</span> is her first basis vector, and that is exactly what “one of the first, none of the second” means to her.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>In <span class="m">A^{-1} M A</span>, which matrix acts first, and what does it do?</span></summary>
+              <div class="hb-q-a"><p><span class="m">A</span>, on the right. It translates the vector from her language into ours, so that <span class="m">M</span>, which only understands our language, can act on it.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 14 · Eigenvectors and eigenvalues ═════════ -->
+        <section class="hb-ch" id="ch-14">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>Most vectors get knocked off their own line by a transformation. An <b>eigenvector</b> is one that stays on its line: it is only stretched or squished. The factor is its <b>eigenvalue</b>. If you can use eigenvectors as your basis, the transformation becomes a plain diagonal matrix.</p>
+          </div>
+
+          <h3>Vectors that stay on their own span</h3>
+          <p>Take the transformation <span class="m">A = \mat{\ci{3} & \cj{1} \\ \ci{0} & \cj{2}}</span> and watch one vector together with its span, the line through the origin and its tip. Usually the vector lands somewhere off that line. A few special vectors do not.</p>
+          <figure class="fig" data-fig="c14-span">
+            <figcaption>Drag <span class="m">\cv{\vv}</span> and press Play. Put it on the <span class="m">x</span>-axis: it stays on the axis and gets 3 times longer. Put it on the purple line through <span class="m">(-1, 1)</span>: it stays there and gets 2 times longer. Anywhere else it is rotated off its line.</figcaption>
+          </figure>
+          <div class="hb-def">
+            <p class="hb-tag">Definition</p>
+            <p>An <span class="term">eigenvector</span> of a transformation is a non-zero vector that stays on its own span. Its <span class="term">eigenvalue</span> is the factor by which it is stretched or squished.</p>
+            <p>If one vector on a line is an eigenvector, every vector on that line is, with the same eigenvalue. An eigenvalue can be negative (the vector is flipped) or a fraction (it is squished). The point is only that it is not rotated off its line.</p>
+          </div>
+          <p><b>Why care?</b> Take a 3D rotation. Its eigenvector is the <b>axis of rotation</b>, with eigenvalue 1 because rotations do not stretch. Thinking “this axis, this angle” is far easier than reading nine numbers in a matrix. In general, eigenvectors describe what a transformation really does, independently of the coordinate system you happened to choose.</p>
+
+          <h3>The equation</h3>
+          <div class="hb-key">
+            <p class="hb-tag">Eigenvector equation</p>
+            <div class="m">A\,\vv = \lambda\,\vv</div>
+            <p>Applying the matrix to <span class="m">\vv</span> gives the same result as just scaling <span class="m">\vv</span> by the number <span class="m">\lambda</span>.</p>
+          </div>
+          <p>The left side is a matrix times a vector, the right side a number times a vector. Make them match: scaling by <span class="m">\lambda</span> is the matrix <span class="m">\lambda I</span>, with <span class="m">\lambda</span> on the diagonal. Then move everything to one side:</p>
+          <div class="m">A\vv = (\lambda I)\vv \qquad\Longrightarrow\qquad (A - \lambda I)\,\vv = \zero</div>
+          <p>We want a <b>non-zero</b> <span class="m">\vv</span> that this new matrix sends to zero. By chapter 7 that is only possible if the matrix squishes space into a lower dimension, which means its determinant is zero:</p>
+          <div class="hb-key">
+            <p class="hb-tag">How to find eigenvalues</p>
+            <div class="m">\det(A - \lambda I) = 0</div>
+          </div>
+          <figure class="fig" data-fig="c14-lambda">
+            <figcaption>Here <span class="m">A = \mat{2 & 2 \\ 1 & 3}</span>. Slide <span class="m">\lambda</span> like a knob: it is subtracted from both diagonal entries. At <span class="m">\lambda = 1</span> and again at <span class="m">\lambda = 4</span> the area collapses to zero. Those are the eigenvalues.</figcaption>
+          </figure>
+
+          <h3>A full example</h3>
+          <div class="hb-steps">
+            <ol>
+              <li><b>Subtract <span class="m">\lambda</span> from the diagonal and set the determinant to zero.</b>
+                <div class="m">\det\mat{3 - \lambda & 1 \\ 0 & 2 - \lambda} \allowbreak = (3 - \lambda)(2 - \lambda) = 0 \qquad\Longrightarrow\qquad \lambda = 2 \ \text{ or } \ \lambda = 3</div>
+              </li>
+              <li><b>For each eigenvalue, find the vectors sent to zero.</b> With <span class="m">\lambda = 2</span>:
+                <div class="m">\mat{3 - 2 & 1 \\ 0 & 2 - 2}\mat{x \\ y} = \mat{1 & 1 \\ 0 & 0}\mat{x \\ y} = \mat{0 \\ 0} \qquad\Longrightarrow\qquad x + y = 0</div>
+                The solutions are the line spanned by <span class="m">\mat{-1 \\ 1}</span>. Those are the eigenvectors with eigenvalue 2.</li>
+              <li><b>Check.</b> <span class="m">\mat{3 & 1 \\ 0 & 2}\mat{-1 \\ 1} = \mat{-2 \\ 2} = 2\mat{-1 \\ 1}</span>.</li>
+            </ol>
+          </div>
+
+          <h3>Not every transformation has them</h3>
+          <figure class="fig-row">
+            <div class="fig-cells">
+              <div class="fig-cell" data-fig="c14-rot"><p class="fig-sub"><b>Quarter turn:</b> none. Every vector leaves its line.<br><span class="m">\lambda^2 + 1 = 0</span> has no real roots.</p></div>
+              <div class="fig-cell" data-fig="c14-shear"><p class="fig-sub"><b>Shear:</b> only the <span class="m">x</span>-axis.<br><span class="m">(1 - \lambda)^2 = 0</span>, so <span class="m">\lambda = 1</span>.</p></div>
+              <div class="fig-cell" data-fig="c14-double"><p class="fig-sub"><b>Scale by 2:</b> every vector.<br>One eigenvalue, <span class="m">\lambda = 2</span>.</p></div>
+            </div>
+            <figcaption>Lime lines are directions that survive. Press Play on each one.</figcaption>
+          </figure>
+
+          <h3>Eigenbasis: the reason to change basis</h3>
+          <p>Suppose the basis vectors themselves are eigenvectors, say <span class="m">\ihat</span> is scaled by −1 and <span class="m">\jhat</span> by 2. Then the matrix is <span class="term">diagonal</span>, with the eigenvalues on the diagonal and zeros elsewhere. Diagonal matrices are easy. Applying one 100 times just scales each basis vector by the 100th power of its eigenvalue:</p>
+          <div class="m">\mat{\ci{-1} & 0 \\ 0 & \cj{2}}^{100} = \mat{\ci{(-1)^{100}} & 0 \\ 0 & \cj{2^{100}}}</div>
+          <p>Your basis vectors are rarely eigenvectors. But if a transformation has enough eigenvectors to span the space, you can <b>change to a basis made of them</b>, an <span class="term">eigenbasis</span>. Put the eigenvectors in the columns of a change-of-basis matrix <span class="m">E</span>; then, by chapter 13, <span class="m">E^{-1} A E</span> is the same transformation in that basis, and it is guaranteed to be diagonal.</p>
+          <figure class="fig" data-fig="c14-eigenbasis">
+            <figcaption>The same <span class="m">A</span> as in the first figure, on a grid drawn along its eigenvectors. Nothing turns. The grid is stretched by 3 in one direction and by 2 in the other.</figcaption>
+          </figure>
+          <p>So to compute <span class="m">A^{100}</span>: change to the eigenbasis, take the easy 100th power there, and change back. This does not always work. A shear has too few eigenvectors to span the plane.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Eigenvector: stays on its own span. Eigenvalue: its stretch factor. <span class="m">A\vv = \lambda\vv</span>.</li>
+              <li>Find eigenvalues from <span class="m">\det(A - \lambda I) = 0</span>, then solve <span class="m">(A - \lambda I)\vv = \zero</span> for the eigenvectors.</li>
+              <li>A transformation can have two eigen-directions, one, none, or all of them.</li>
+              <li>In an eigenbasis the matrix is diagonal, which makes powers easy.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>What are the eigenvectors and eigenvalues of <span class="m">\mat{2 & 0 \\ 0 & 5}</span>?</span></summary>
+              <div class="hb-q-a"><p>It is diagonal, so the basis vectors are eigenvectors: the <span class="m">x</span>-axis with eigenvalue 2 and the <span class="m">y</span>-axis with eigenvalue 5.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>If <span class="m">A\vv = 3\vv</span>, what is <span class="m">A(2\vv)</span>?</span></summary>
+              <div class="hb-q-a"><p><span class="m">2(A\vv) = 6\vv = 3\,(2\vv)</span>. So <span class="m">2\vv</span> is also an eigenvector with eigenvalue 3. The whole line is.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why does <span class="m">A\vv = \lambda\vv</span> lead to a determinant?</span></summary>
+              <div class="hb-q-a"><p>It rearranges to <span class="m">(A - \lambda I)\vv = \zero</span> with <span class="m">\vv</span> non-zero. A matrix can only send a non-zero vector to zero if it squishes space into a lower dimension, and that is what a zero determinant means.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 15 · A quick trick for computing eigenvalues ═════════ -->
+        <section class="hb-ch" id="ch-15">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>For a 2×2 matrix you can read the eigenvalues almost directly. Their <b>mean</b> <span class="m">m</span> is the mean of the diagonal, their <b>product</b> <span class="m">p</span> is the determinant, and the eigenvalues are <span class="m">m \pm \sqrt{m^2 - p}</span>.</p>
+          </div>
+
+          <h3>The usual way is slow</h3>
+          <p>Chapter 14’s method: subtract <span class="m">\lambda</span> from the diagonal, expand the determinant into a quadratic (the <span class="term">characteristic polynomial</span>), then solve it with the quadratic formula. It works, but for a 2×2 matrix there is a much more direct route. It rests on three facts.</p>
+
+          <h3>Three facts</h3>
+          <div class="hb-steps">
+            <ol>
+              <li><b>The trace is the sum of the eigenvalues.</b> The <span class="term">trace</span> is the sum of the diagonal entries. Divide by two: the <b>mean of the diagonal equals the mean of the eigenvalues</b>.
+                <div class="m">\operatorname{tr}\mat{\ci{a} & b \\ c & \cj{d}} = \ci{a} + \cj{d} = \lambda_1 + \lambda_2 \qquad\Longrightarrow\qquad m = \frac{\ci{a} + \cj{d}}{2} = \frac{\lambda_1 + \lambda_2}{2}</div>
+              </li>
+              <li><b>The determinant is the product of the eigenvalues.</b> This fits the pictures: eigenvalues say how much space is stretched along certain directions, and the determinant says how much areas are scaled in all.
+                <div class="m">p = \det\mat{a & b \\ c & d} = ad - bc = \lambda_1\,\lambda_2</div>
+              </li>
+              <li><b>Two numbers with mean <span class="m">m</span> and product <span class="m">p</span> are <span class="m">m \pm \sqrt{m^2 - p}</span>.</b> They sit the same distance <span class="m">d</span> either side of their mean, so they are <span class="m">m + d</span> and <span class="m">m - d</span>. Their product is a difference of squares:
+                <div class="m">(m + d)(m - d) = m^2 - d^2 = p \qquad\Longrightarrow\qquad d = \sqrt{m^2 - p}</div>
+              </li>
+            </ol>
+          </div>
+          <div class="hb-key">
+            <p class="hb-tag">Mean–product formula</p>
+            <div class="m">\lambda_1,\ \lambda_2 = m \pm \sqrt{m^2 - p}</div>
+            <p><span class="m">m</span> = mean of the diagonal, <span class="m">p</span> = determinant. Say it as you write it: “m plus or minus the square root of m squared minus p”.</p>
+          </div>
+
+          <h3>Using it</h3>
+          <p>Take <span class="m">\mat{8 & 4 \\ 2 & 6}</span>. The mean of 8 and 6 is <span class="m">m = 7</span>. The determinant is <span class="m">p = 48 - 8 = 40</span>. So the eigenvalues are <span class="m">7 \pm \sqrt{49 - 40} = 7 \pm 3</span>: they are <b>4 and 10</b>.</p>
+          <figure class="fig" data-fig="c15-calc">
+            <figcaption>An eigenvalue calculator. It opens on <span class="m">\mat{3 & 1 \\ 4 & 1}</span>: <span class="m">m = 2</span>, <span class="m">p = -1</span>, so <span class="m">\lambda = 2 \pm \sqrt5</span>. Now try <span class="m">\mat{2 & 7 \\ 1 & 8}</span>: you should get <span class="m">5 \pm \sqrt{16}</span>, which is 9 and 1.</figcaption>
+          </figure>
+
+          <h3>A real example: the Pauli spin matrices</h3>
+          <p>These three matrices come up constantly in quantum mechanics, where eigenvalues are the values you can actually observe:</p>
+          <div class="m">\sigma_x = \mat{0 & 1 \\ 1 & 0} \qquad \sigma_y = \mat{0 & -i \\ i & 0} \qquad \sigma_z = \mat{1 & 0 \\ 0 & -1}</div>
+          <p>In all three the diagonal has mean <span class="m">m = 0</span>, and all three determinants are <span class="m">p = -1</span>. So the eigenvalues are <span class="m">0 \pm \sqrt{0 + 1} = \pm 1</span> every time. The trick pays off even more for a combination <span class="m">a\,\sigma_x + b\,\sigma_y + c\,\sigma_z</span> with <span class="m">a^2 + b^2 + c^2 = 1</span>:</p>
+          <div class="m">\mat{c & a - bi \\ a + bi & -c} \qquad m = 0 \qquad p = -c^2 - (a^2 + b^2) = -1 \qquad \lambda = \pm 1</div>
+          <p>With the characteristic polynomial this would be much more work.</p>
+
+          <h3>The same trick solves any quadratic</h3>
+          <p>For <span class="m">x^2 + bx + c = 0</span> the roots have sum <span class="m">-b</span> and product <span class="m">c</span>. So their mean is <span class="m">m = -\tfrac{b}{2}</span>, their product is <span class="m">p = c</span>, and the same formula gives them. Example: <span class="m">x^2 - 10x + 9</span> has <span class="m">m = 5</span> and <span class="m">p = 9</span>, so the roots are <span class="m">5 \pm \sqrt{25 - 9} = 5 \pm 4</span>, which is 9 and 1.</p>
+          <p>This also shows where facts 1 and 2 come from. Expand the characteristic polynomial of a general 2×2 matrix and compare it with the factored form:</p>
+          <div class="m">\begin{aligned} \det(A - \lambda I) &= \lambda^2 - \underbrace{(a + d)}_{\text{trace}}\lambda + \underbrace{(ad - bc)}_{\text{determinant}} \\ (\lambda - \lambda_1)(\lambda - \lambda_2) &= \lambda^2 - (\lambda_1 + \lambda_2)\,\lambda + \lambda_1\lambda_2 \end{aligned}</div>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Mean of the eigenvalues = mean of the diagonal (half the trace).</li>
+              <li>Product of the eigenvalues = determinant.</li>
+              <li><span class="m">\lambda = m \pm \sqrt{m^2 - p}</span>.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>Find the eigenvalues of <span class="m">\mat{4 & 1 \\ 2 & 3}</span> in your head.</span></summary>
+              <div class="hb-q-a"><p><span class="m">m = 3.5</span> and <span class="m">p = 12 - 2 = 10</span>. So <span class="m">\lambda = 3.5 \pm \sqrt{12.25 - 10} = 3.5 \pm 1.5</span>: the eigenvalues are 5 and 2.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>What does the formula say about the quarter turn <span class="m">\mat{0 & -1 \\ 1 & 0}</span>?</span></summary>
+              <div class="hb-q-a"><p><span class="m">m = 0</span> and <span class="m">p = 1</span>, so <span class="m">\lambda = \pm\sqrt{-1} = \pm i</span>. No real eigenvalues, which matches chapter 14: a rotation knocks every vector off its line.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>A matrix has trace 6 and determinant 9. What are its eigenvalues?</span></summary>
+              <div class="hb-q-a"><p><span class="m">m = 3</span>, <span class="m">p = 9</span>, so <span class="m">\lambda = 3 \pm \sqrt{9 - 9} = 3</span>. There is only one eigenvalue, 3.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ 16 · Abstract vector spaces ═════════ -->
+        <section class="hb-ch" id="ch-16">
+          <header class="hb-ch-head"></header>
+
+          <div class="hb-idea">
+            <p class="hb-tag">The idea to keep</p>
+            <p>A vector is <b>anything you can sensibly add and scale</b>. Arrows and lists of numbers qualify, and so do functions. Every tool in this handbook works for all of them, because the theory is built only on the rules that adding and scaling must follow: the <b>axioms</b> of a vector space.</p>
+          </div>
+
+          <h3>Back to the first question</h3>
+          <p>Is a 2D vector really an arrow, which we describe with numbers for convenience? Or really a pair of numbers, which we draw as an arrow? Lists of numbers feel concrete. But determinants and eigenvectors do not care which coordinates you use: change the basis and they stay the same. That suggests something deeper than either view.</p>
+
+          <h3>Functions are vectors too</h3>
+          <p>You can add two functions, and you can scale a function by a number. Both are done output by output:</p>
+          <div class="m">(f + g)(x) = f(x) + g(x) \qquad\qquad (c\,f)(x) = c\cdot f(x)</div>
+          <figure class="fig" data-fig="c16-add">
+            <figcaption>The white curve is built from the pink and blue ones. At every <span class="m">x</span>, its height is the two heights stacked. It is like adding vectors coordinate by coordinate, with one coordinate for every possible input: infinitely many.</figcaption>
+          </figure>
+          <p>Since adding and scaling are all that vectors ever do, the ideas of linear algebra should carry over to functions. They do.</p>
+
+          <h3>What “linear” means, formally</h3>
+          <div class="hb-key">
+            <p class="hb-tag">A transformation L is linear when</p>
+            <div class="m">\underbrace{L(\vv + \ww) = L(\vv) + L(\ww)}_{\text{additivity}} \qquad\qquad \underbrace{L(c\,\vv) = c\,L(\vv)}_{\text{scaling}}</div>
+            <p>A linear transformation <b>preserves</b> adding and scaling. “Grid lines stay parallel and evenly spaced” is what these two rules look like for points in 2D.</p>
+          </div>
+          <p>The most familiar linear transformation of functions is the <b>derivative</b> (in this setting people often say <span class="term">operator</span>). Calculus students use both properties all the time:</p>
+          <div class="m">\frac{d}{dx}\,(f + g) = \frac{df}{dx} + \frac{dg}{dx} \qquad\qquad \frac{d}{dx}\,(c\,f) = c\,\frac{df}{dx}</div>
+
+          <h3>The derivative as a matrix</h3>
+          <p>To make the parallel concrete, work in the space of all polynomials and choose a basis. The natural one is the powers of <span class="m">x</span>:</p>
+          <div class="m">b_0(x) = 1 \qquad b_1(x) = x \qquad b_2(x) = x^2 \qquad b_3(x) = x^3 \qquad \dots</div>
+          <p>They play the role of <span class="m">\ihat</span>, <span class="m">\jhat</span>, <span class="m">\khat</span>, except that there are infinitely many. A polynomial’s coordinates are its coefficients, lowest power first, followed by endless zeros:</p>
+          <div class="m">x^2 + 3x + 5 = \mat{5 \\ 3 \\ 1 \\ 0 \\ \vdots} \qquad\qquad 4x^7 - 5x^2 = \mat{0 \\ 0 \\ -5 \\ 0 \\ 0 \\ 0 \\ 0 \\ 4 \\ \vdots}</div>
+          <p>Now build the matrix the usual way: <b>its columns are where the basis vectors land</b>. Take the derivative of each basis function and write the result in coordinates. <span class="m">\tfrac{d}{dx}1 = 0</span>, <span class="m">\tfrac{d}{dx}x = 1</span>, <span class="m">\tfrac{d}{dx}x^2 = 2x</span>, <span class="m">\tfrac{d}{dx}x^3 = 3x^2</span>, and so on:</p>
+          <div class="hb-key">
+            <p class="hb-tag">The derivative, in the basis 1, x, x², x³, …</p>
+            <div class="m">\frac{d}{dx} = \mat{0 & 1 & 0 & 0 & \cdots \\ 0 & 0 & 2 & 0 & \cdots \\ 0 & 0 & 0 & 3 & \cdots \\ 0 & 0 & 0 & 0 & \cdots \\ \vdots & \vdots & \vdots & \vdots & \ddots}</div>
+          </div>
+          <p>Try it on <span class="m">x^3 + 5x^2 + 4x + 5</span>:</p>
+          <div class="m">\mat{0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0}\mat{5 \\ 4 \\ 5 \\ 1} = \mat{1\cdot 4 \\ 2\cdot 5 \\ 3\cdot 1 \\ 0} = \mat{4 \\ 10 \\ 3 \\ 0} \qquad\text{which is}\qquad 3x^2 + 10x + 4</div>
+          <p>Multiplying by a matrix and taking a derivative look like completely different things. They are members of the same family.</p>
+          <div class="hb-table-wrap">
+            <table class="hb-table">
+              <thead><tr><th>For arrows and lists</th><th>For functions</th></tr></thead>
+              <tbody>
+                <tr><td>Linear transformation</td><td>Linear operator</td></tr>
+                <tr><td>Dot product</td><td>Inner product</td></tr>
+                <tr><td>Eigenvector</td><td>Eigenfunction</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Vector spaces and their axioms</h3>
+          <p>Arrows, lists of numbers, functions: there are many vector-ish things. A set of them is called a <span class="term">vector space</span>. A mathematician does not want to prove every result again for each kind. So the theory fixes a short list of rules that adding and scaling must obey, the <span class="term">axioms</span>, and proves everything from those rules alone.</p>
+          <div class="hb-steps">
+            <p class="hb-tag">The eight axioms</p>
+            <ol>
+              <li><span class="m">\uu + (\vv + \ww) = (\uu + \vv) + \ww</span></li>
+              <li><span class="m">\vv + \ww = \ww + \vv</span></li>
+              <li>There is a zero vector with <span class="m">\zero + \vv = \vv</span> for every <span class="m">\vv</span>.</li>
+              <li>Every <span class="m">\vv</span> has an opposite <span class="m">-\vv</span> with <span class="m">\vv + (-\vv) = \zero</span>.</li>
+              <li><span class="m">a\,(b\,\vv) = (ab)\,\vv</span></li>
+              <li><span class="m">1\,\vv = \vv</span></li>
+              <li><span class="m">a\,(\vv + \ww) = a\,\vv + a\,\ww</span></li>
+              <li><span class="m">(a + b)\,\vv = a\,\vv + b\,\vv</span></li>
+            </ol>
+          </div>
+          <p>The axioms are not laws of nature. They are an <b>interface</b>. If you invent a new kind of vector, check these eight things; once they hold, every result of linear algebra applies to it, even though no one who proved those results ever thought about your case. That is why textbooks define “linear” by additivity and scaling instead of by grid lines: grid lines are easier to picture, but they belong to one particular vector space.</p>
+
+          <h3>So what is a vector?</h3>
+          <p>The mathematician’s answer is to drop the question. The form a vector takes does not matter, as long as there is adding and scaling that follow the rules. It is like asking what the number 3 really is. You only ever meet it as three of something, but treating it as one abstract idea lets you reason about every triplet at once.</p>
+          <p>Still, start concrete: arrows in 2D, rooted at the origin, are the right place to build intuition. This handbook gives you the pictures. Fluency comes from working problems, and the pictures will make that work go much faster.</p>
+
+          <div class="hb-recap">
+            <p class="hb-tag">Remember</p>
+            <ul>
+              <li>Anything that can be added and scaled, following the eight axioms, is a vector.</li>
+              <li>Linear means additivity and scaling: <span class="m">L(\vv + \ww) = L(\vv) + L(\ww)</span> and <span class="m">L(c\vv) = cL(\vv)</span>.</li>
+              <li>Functions form a vector space, and the derivative is a linear transformation on it, with a matrix of its own.</li>
+            </ul>
+          </div>
+
+          <div class="hb-quiz">
+            <p class="hb-tag">Check yourself</p>
+            <details class="hb-q">
+              <summary><span>What are the coordinates of <span class="m">2x^3 - x + 7</span> in the basis <span class="m">1, x, x^2, x^3</span>? What does the derivative matrix turn them into?</span></summary>
+              <div class="hb-q-a"><p><span class="m">\mat{7 \\ -1 \\ 0 \\ 2}</span>. The matrix gives <span class="m">\mat{1\cdot(-1) \\ 2\cdot 0 \\ 3\cdot 2 \\ 0} = \mat{-1 \\ 0 \\ 6 \\ 0}</span>, which is <span class="m">6x^2 - 1</span>, the derivative.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Is “add 1 to every output”, <span class="m">L(f) = f + 1</span>, a linear transformation of functions?</span></summary>
+              <div class="hb-q-a"><p>No. <span class="m">L(f + g) = f + g + 1</span>, but <span class="m">L(f) + L(g) = f + g + 2</span>. It fails additivity. In picture terms, it moves the origin (the zero function), which a linear transformation never does.</p></div>
+            </details>
+            <details class="hb-q">
+              <summary><span>Why are the axioms called an interface?</span></summary>
+              <div class="hb-q-a"><p>They separate the people who prove results from the people who use them. Proofs rely only on the axioms; anyone whose objects satisfy the axioms can use every result without reading the proofs again.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ═════════ Cheat sheet ═════════ -->
+        <section class="hb-intro hb-sheet" id="sheet" data-toc="Cheat sheet">
+          <h2>Cheat sheet</h2>
+          <p>The whole series on one screen: each idea, the picture to hold, and the formula that goes with it.</p>
+          <div class="hb-table-wrap">
+            <table class="hb-table">
+              <thead><tr><th>Idea</th><th>The picture</th><th>The numbers</th></tr></thead>
+              <tbody>
+                <tr><td>Vector <a class="hb-ref" href="#ch-1">1</a></td><td>An arrow from the origin.</td><td><span class="m">\mat{x \\ y} = x\,\ihat + y\,\jhat</span></td></tr>
+                <tr><td>Span <a class="hb-ref" href="#ch-2">2</a></td><td>Everything you can reach by scaling and adding.</td><td>All <span class="m">a\,\vv + b\,\ww</span></td></tr>
+                <tr><td>Matrix <a class="hb-ref" href="#ch-3">3</a></td><td>A transformation of space. Columns are where <span class="m">\ihat</span>, <span class="m">\jhat</span> land.</td><td><span class="m">\mat{\ci{a} & \cj{b} \\ \ci{c} & \cj{d}}\mat{x \\ y} = x\ci{\mat{a \\ c}} + y\cj{\mat{b \\ d}}</span></td></tr>
+                <tr><td>Product <a class="hb-ref" href="#ch-4">4</a></td><td>One transformation, then another. Right one first.</td><td>Column <span class="m">k</span> of <span class="m">AB</span> is <span class="m">A</span> times column <span class="m">k</span> of <span class="m">B</span></td></tr>
+                <tr><td>Determinant <a class="hb-ref" href="#ch-6">6</a></td><td>The factor by which areas (volumes) are scaled. Negative: flipped. Zero: squished flat.</td><td><span class="m">\det\mat{a & b \\ c & d} = ad - bc</span></td></tr>
+                <tr><td>Inverse <a class="hb-ref" href="#ch-7">7</a></td><td>The transformation played backwards. Exists only if <span class="m">\det \neq 0</span>.</td><td><span class="m">A\xx = \vv \Rightarrow \xx = A^{-1}\vv</span></td></tr>
+                <tr><td>Column space, rank <a class="hb-ref" href="#ch-7">7</a></td><td>All possible outputs, and how many dimensions they fill.</td><td>Span of the columns</td></tr>
+                <tr><td>Null space <a class="hb-ref" href="#ch-7">7</a></td><td>Everything that lands on the origin.</td><td>All <span class="m">\xx</span> with <span class="m">A\xx = \zero</span></td></tr>
+                <tr><td>Non-square matrix <a class="hb-ref" href="#ch-8">8</a></td><td>A transformation between dimensions.</td><td>Columns: inputs. Rows: outputs.</td></tr>
+                <tr><td>Dot product <a class="hb-ref" href="#ch-9">9</a></td><td>Shadow of one vector on the other, times the other’s length.</td><td><span class="m">\vv\cdot\ww = v_1 w_1 + v_2 w_2</span></td></tr>
+                <tr><td>Cross product <a class="hb-ref" href="#ch-10">10</a></td><td>A vector perpendicular to both, as long as their parallelogram’s area.</td><td><span class="m">(\vv\times\ww)\cdot\uu = \det[\uu\ \vv\ \ww]</span></td></tr>
+                <tr><td>Cramer’s rule <a class="hb-ref" href="#ch-12">12</a></td><td>A coordinate is an area; areas scale by <span class="m">\det A</span>.</td><td><span class="m">x = \dfrac{\det[\vv\ \ \mathbf{a}_2]}{\det A}</span> &nbsp; <span class="m">y = \dfrac{\det[\mathbf{a}_1\ \ \vv]}{\det A}</span></td></tr>
+                <tr><td>Change of basis <a class="hb-ref" href="#ch-13">13</a></td><td>The same space on someone else’s grid.</td><td><span class="m">A^{-1} M A</span></td></tr>
+                <tr><td>Eigenvector <a class="hb-ref" href="#ch-14">14</a></td><td>A vector that stays on its own line. Eigenvalue: its stretch factor.</td><td><span class="m">A\vv = \lambda\vv</span> &nbsp; <span class="m">\det(A - \lambda I) = 0</span></td></tr>
+                <tr><td>2×2 eigenvalues <a class="hb-ref" href="#ch-15">15</a></td><td>Two numbers the same distance from their mean.</td><td><span class="m">\lambda = m \pm \sqrt{m^2 - p}</span></td></tr>
+                <tr><td>Linear <a class="hb-ref" href="#ch-16">16</a></td><td>Grid lines stay parallel and evenly spaced; the origin stays put.</td><td><span class="m">L(\vv + \ww) = L(\vv) + L(\ww)</span> &nbsp; <span class="m">L(c\vv) = cL(\vv)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- chapters:end -->
+
+        <p class="hb-credit">These notes follow <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener noreferrer">Essence of linear algebra</a> by Grant Sanderson (<a href="https://www.3blue1brown.com/" target="_blank" rel="noopener noreferrer">3Blue1Brown</a>). The ideas and examples are his; the wording and the drawings here were made for study. Watch the videos: the animations do what a page cannot.</p>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/handbooks.js?v=3e49fea2a6"></script>
+  <script src="../assets/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
+  <script src="../assets/handbook.js?v=741621ff21"></script>
+  <script src="../assets/figures/essence-of-linear-algebra.js?v=9b6e5447af"></script>
+</body>
+</html>

@@ -716,6 +716,8 @@ kbd {
   color: var(--ash);
   white-space: nowrap;
 }
+/* A handbook chapter that has not been read yet */
+.lec.todo i { background: var(--seam); }
 .lec.marked i {
   background: var(--flare);
   box-shadow: 0 0 10px color-mix(in srgb, var(--flare) 45%, transparent);
@@ -1393,8 +1395,8 @@ body.has-player .player { transform: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ───────────── Roadmap: Signal Patchbay & Route ───────────── */
-.hero-road { padding: clamp(20px, 3.6vw, 40px) 0 0; }
-.hero-road h1 {
+.hero-road, .hero-books { padding: clamp(20px, 3.6vw, 40px) 0 0; }
+.hero-road h1, .hero-books h1 {
   font: 700 clamp(38px, 8vw, 84px)/0.98 var(--display);
   letter-spacing: -0.035em;
   margin: 0 0 0 -0.03em;
@@ -1677,6 +1679,15 @@ a.leg:focus-visible { outline-offset: 4px; }
   color: var(--lime);
 }
 .listen-dot svg { width: 10px; height: 10px; margin-left: 1px; }
+.read .listen-dot svg { width: 12px; height: 12px; margin-left: 0; }
+.step-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ───────────── Handbooks Shelf ───────────── */
+.books-shelf { margin-top: clamp(24px, 3.8vw, 38px); }
 
 /* ───────────── Responsive Small Screens ───────────── */
 @media (max-width: 780px) {
@@ -1789,6 +1800,13 @@ a.leg:focus-visible { outline-offset: 4px; }
   .step { grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; }
   .step-body { padding-left: 22px; }
   .step-name { font-size: 15.5px; }
+}
+
+/* Three sections fit beside the icon on a phone once the name is dropped. */
+@media (max-width: 520px) {
+  /* Hidden from view only: the home link keeps its name for screen readers. */
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav a { padding: 11px 8px; }
 }
 
 @media (hover: none) {

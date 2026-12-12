@@ -354,9 +354,11 @@ def build_course(folder, index, taken_slugs):
     }
 
 
+# The handbook pages live one folder down, so their links start with "../".
 ASSET_REF_RE = re.compile(
-    r'((?:src|href)=")((?:data\.js|assets/[^"?]+\.(?:js|css)))(?:\?v=[0-9a-f]+)?(")'
+    r'((?:src|href)="(?:\.\./)?)((?:data\.js|assets/[^"?]+\.(?:js|css)))(?:\?v=[0-9a-f]+)?(")'
 )
+PAGE_DIRS = ("", "handbooks")
 
 
 def stamp_pages():
@@ -382,16 +384,20 @@ def stamp_pages():
         v = version(m.group(2))
         return m.group(1) + m.group(2) + (f"?v={v}" if v else "") + m.group(3)
 
-    for name in sorted(os.listdir(ROOT)):
-        if not name.endswith(".html"):
+    for sub in PAGE_DIRS:
+        folder = os.path.join(ROOT, sub)
+        if not os.path.isdir(folder):
             continue
-        path = os.path.join(ROOT, name)
-        with open(path, encoding="utf-8") as fh:
-            html = fh.read()
-        new = ASSET_REF_RE.sub(repl, html)
-        if new != html:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(new)
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(folder, name)
+            with open(path, encoding="utf-8") as fh:
+                html = fh.read()
+            new = ASSET_REF_RE.sub(repl, html)
+            if new != html:
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(new)
 
 
 def main():

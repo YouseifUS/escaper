@@ -61,13 +61,35 @@ tagged with the lecture whose number starts the file name
 `roadmap.html` shows the AI Roadmap 2027: phases and topics in study order.
 Edit `assets/roadmap.js` to change it, then reload. No build is needed.
 A topic can link to a course with `course: "<slug>"` (the slug from
-`data.js`), which adds a link to that course's recordings.
+`data.js`), which adds a link to that course's recordings, and to a
+handbook with `handbook: "<slug>"` (the slug from `assets/handbooks.js`).
 
-## Listening progress
+## Handbooks
 
-The site remembers where each listener stopped and which recordings they
-finished. This stays in that listener's browser and is never uploaded. There
-are no accounts, so the site has no notes or "reviewed" marks.
+`handbooks.html` lists the written handbooks; the home page shows the same
+shelf. Each handbook is one page in `handbooks/`, for example
+`handbooks/essence-of-linear-algebra.html`.
+
+- `assets/handbooks.js` holds the list: each handbook's title, source link and
+  chapters (title, video length, YouTube id). Edit it and reload.
+- The text of a handbook is written in its page, one
+  `<section class="hb-ch">` per chapter, in the same order as the list.
+- Math is written as TeX inside `<span class="m">` (in a sentence) or
+  `<div class="m">` (on its own line) and typeset in the browser by KaTeX,
+  which is stored in `assets/vendor/katex/` so the site still works offline.
+- The drawings are made by `assets/handbook.js` from the figure definitions in
+  `assets/figures/<slug>.js`. A page shows a figure with
+  `<figure class="fig" data-fig="its-id">`.
+
+After editing a handbook's styles or scripts, run `python3 build.py` so the
+pages pick up the new file versions.
+
+## Listening and reading progress
+
+The site remembers where each listener stopped, which recordings they
+finished and which handbook chapters they marked as read. This stays in that
+person's browser and is never uploaded. There are no accounts, so the site has
+no notes or "reviewed" marks.
 
 ## What the build does
 
@@ -82,8 +104,13 @@ Requires `ffmpeg` (`brew install ffmpeg`).
 
 | Path | What |
 | --- | --- |
-| `index.html`, `course.html`, `roadmap.html` | The pages |
+| `index.html`, `course.html`, `roadmap.html`, `handbooks.html` | The pages |
+| `handbooks/` | One page per handbook (hand-written) |
 | `assets/roadmap.js` | The roadmap's phases and topics (hand-edited) |
+| `assets/handbooks.js` | The list of handbooks and their chapters (hand-edited) |
+| `assets/handbook.js`, `assets/handbook.css` | The handbook reading page: math, figures, progress |
+| `assets/figures/` | The figure definitions of each handbook |
+| `assets/vendor/katex/` | KaTeX 0.19.1 (MIT), which typesets the math |
 | `assets/` | Styles, script and the E-Exit app icon (`icon.svg` plus PNG sizes) |
 | `assets/fonts/` | Unbounded, Manrope and Space Mono, self-hosted so the site works offline |
 | `build.py` | Build script |

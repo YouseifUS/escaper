@@ -1,8 +1,9 @@
 /* AI Roadmap 2027, shown on roadmap.html and as a strip on the home page.
    Hand-edited: change this file and reload, no build needed.
    Phases and topics are shown in the order written here. A topic is a
-   string, or { name, detail, course } where `course` is a course slug
-   (as in data.js) to link that topic to its recordings. */
+   string, or { name, detail, course, handbook } where `course` is a course
+   slug (as in data.js) to link that topic to its recordings, and `handbook`
+   a handbook slug (as in handbooks.js) to link it to its handbook. */
 window.ROADMAP = {
   title: "AI Roadmap 2027",
   phases: [
@@ -12,7 +13,7 @@ window.ROADMAP = {
         {
           name: "Math",
           topics: [
-            { name: "Linear Algebra", course: "linear-algebra-mit" },
+            { name: "Linear Algebra", course: "linear-algebra-mit", handbook: "essence-of-linear-algebra" },
             { name: "Calculus", detail: "Derivatives, partial derivatives, chain rule, gradients" },
             "Probability",
             "Statistics",
