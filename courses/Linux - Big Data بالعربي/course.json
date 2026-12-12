@@ -6,15 +6,15 @@
   "order": 4,
   "slug": "linux-big-data",
   "lectures": [
-    "1 · Lecture 1",
-    "2 · Lecture 2",
-    "3 · Lecture 3",
-    "4 · Lecture 4",
-    "5 · Lecture 5",
-    "6 · Lecture 6",
-    "7 · Lecture 7",
-    "8 · Lecture 8",
-    "9 · Lecture 9",
+    "1 · Intro History Unix Minix",
+    "2 · Free Software GNU Linux Birth",
+    "3 · Distros Ubuntu Install Prompt",
+    "4 · Basic Commands",
+    "5 · Root Sudo vi nano",
+    "6 · Unix Philosophy Terminal Shell Kernel",
+    "7 · Processes TTY PTS Expansion",
+    "8 · Variables Arithmetic Startup Files",
+    "9 · Streams Redirection Pipes Filters",
     "10 · Lecture 10",
     "11 · Lecture 11",
     "12 · Lecture 12",
@@ -24,5 +24,78 @@
     "16 · Lecture 16",
     "17 · Lecture 17"
   ],
-  "records": {}
+  "records": {
+    "1- Intro History Unix Minix.ogg": {
+      "title": "1- Intro History Unix Minix",
+      "lecture": "1 · Intro History Unix Minix",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:22:22",
+      "bytes": 583459
+    },
+    "2- Free Software GNU Linux Birth.ogg": {
+      "title": "2- Free Software GNU Linux Birth",
+      "lecture": "2 · Free Software GNU Linux Birth",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:26:28",
+      "bytes": 491013
+    },
+    "3- Distros Ubuntu Install Prompt.ogg": {
+      "title": "3- Distros Ubuntu Install Prompt",
+      "lecture": "3 · Distros Ubuntu Install Prompt",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:30:19",
+      "bytes": 568829
+    },
+    "4- Basic Commands.ogg": {
+      "title": "4- Basic Commands",
+      "lecture": "4 · Basic Commands",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:33:25",
+      "bytes": 460487
+    },
+    "5- Root Sudo vi nano.ogg": {
+      "title": "5- Root Sudo vi nano",
+      "lecture": "5 · Root Sudo vi nano",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:36:59",
+      "bytes": 487476
+    },
+    "6- Unix Philosophy Terminal Shell Kernel.ogg": {
+      "title": "6- Unix Philosophy Terminal Shell Kernel",
+      "lecture": "6 · Unix Philosophy Terminal Shell Kernel",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:43:35",
+      "bytes": 569269
+    },
+    "7- Processes TTY PTS Expansion.ogg": {
+      "title": "7- Processes TTY PTS Expansion",
+      "lecture": "7 · Processes TTY PTS Expansion",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:47:25",
+      "bytes": 535593
+    },
+    "8- Variables Arithmetic Startup Files.ogg": {
+      "title": "8- Variables Arithmetic Startup Files",
+      "lecture": "8 · Variables Arithmetic Startup Files",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:52:26",
+      "bytes": 714514
+    },
+    "9- Streams Redirection Pipes Filters.ogg": {
+      "title": "9- Streams Redirection Pipes Filters",
+      "lecture": "9 · Streams Redirection Pipes Filters",
+      "notes": "",
+      "reviewed": false,
+      "recordedAt": "2026-12-12T01:57:52",
+      "bytes": 700333
+    }
+  }
 }
